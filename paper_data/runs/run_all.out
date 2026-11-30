@@ -1,0 +1,43 @@
+14:00 replay rigid seed 0: 4 segments
+14:08 replay comp1 seed 0: 4 segments
+14:15 replay comp1_tt seed 0: 4 segments
+14:23 replay comp075_tt seed 0: 4 segments
+14:31 replay rigid seed 1: 4 segments
+14:38 replay comp1 seed 1: 4 segments
+14:46 replay comp1_tt seed 1: 4 segments
+14:53 replay comp075_tt seed 1: 4 segments
+15:01 replay rigid seed 2: 4 segments
+15:08 replay comp1 seed 2: 4 segments
+15:16 replay comp1_tt seed 2: 4 segments
+15:24 replay comp075_tt seed 2: 4 segments
+15:24 state_start rigid_tt seed 0: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.023 | P err 1s 9.93 deg gz err 1.24 R err 5.25
+15:25 state_start comp1_tt seed 0: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.273 | P err 1s 11.47 deg gz err 1.27 R err 5.43
+15:25 state_start rigid seed 0: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.000 | P err 1s 9.70 deg gz err 1.12 R err 5.18
+15:26 state_start comp1 seed 0: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.210 | P err 1s 10.98 deg gz err 1.14 R err 5.18
+15:26 state_start orig1122_compl seed 0: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.341 | P err 1s 11.29 deg gz err 1.27 R err 5.47
+15:26 state_start rigid_tt seed 1: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.028 | P err 1s 10.03 deg gz err 1.26 R err 5.39
+15:27 state_start comp1_tt seed 1: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.330 | P err 1s 11.69 deg gz err 1.26 R err 5.30
+15:27 state_start rigid seed 1: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.006 | P err 1s 9.65 deg gz err 1.12 R err 5.18
+15:28 state_start comp1 seed 1: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.216 | P err 1s 10.69 deg gz err 1.14 R err 5.13
+15:28 state_start orig1122_compl seed 1: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.318 | P err 1s 11.22 deg gz err 1.25 R err 5.34
+15:29 state_start rigid_tt seed 2: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.034 | P err 1s 9.97 deg gz err 1.26 R err 5.26
+15:29 state_start comp1_tt seed 2: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.341 | P err 1s 11.19 deg gz err 1.23 R err 5.42
+15:30 state_start rigid seed 2: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.017 | P err 1s 9.67 deg gz err 1.12 R err 5.14
+15:30 state_start comp1 seed 2: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.239 | P err 1s 10.77 deg gz err 1.14 R err 5.23
+15:31 state_start orig1122_compl seed 2: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.324 | P err 1s 11.60 deg gz err 1.24 R err 5.42
+15:38 replay orig1122_compl seed 0: 4 segments
+15:45 replay orig1122_compl seed 1: 4 segments
+15:53 replay orig1122_compl seed 2: 4 segments
+16:00 replay sweep_c0.0 seed 0: 4 segments
+16:08 replay sweep_c0.5 seed 0: 4 segments
+16:15 replay sweep_c0.75 seed 0: 4 segments
+16:23 replay sweep_c1.25 seed 0: 4 segments
+16:30 replay sweep_c0.0 seed 1: 4 segments
+16:37 replay sweep_c0.5 seed 1: 4 segments
+16:45 replay sweep_c0.75 seed 1: 4 segments
+16:52 replay sweep_c1.25 seed 1: 4 segments
+17:00 replay sweep_c0.0 seed 2: 4 segments
+17:07 replay sweep_c0.5 seed 2: 4 segments
+17:14 replay sweep_c0.75 seed 2: 4 segments
+17:22 replay sweep_c1.25 seed 2: 4 segments
+ALLDONE
