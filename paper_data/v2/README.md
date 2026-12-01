@@ -22,6 +22,7 @@ The v1 files in `paper_data/` were not changed; v2 only reads them (`make_tables
 | Condition | hip_yaw | hip_roll | hip_pitch | knee | ankle_pitch | ankle_roll | torso noise (replay) | torso noise (state start) |
 |---|---|---|---|---|---|---|---|---|
 | rigid (v1) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 / (2.0, 2.5, 2.0) for `rigid_tt` |
+| `rigid_tt` (v2, 12-02) | 0 | 0 | 0 | 0 | 0 | 0 | (1.5, 2.0, 1.0) Nm | – (the state-start `rigid_tt` row is v1's, (2.0, 2.5, 2.0) Nm) |
 | comp1 (v1, previous fit) | 0 | 0.0211 | 0.0063 | 0.0057 | 0.0164 | 0.0028 | 0 | 0 |
 | comp1_tt (v1) | as comp1 | | | | | | (1.5, 2.0, 1.0) Nm | (2.0, 2.5, 2.0) Nm |
 | `present` | 0 | 0.0130 | **0** | 0.0079 | 0.0134 | 0.0057 | 0 | 0 |
@@ -66,9 +67,9 @@ done
 
 | File | Content |
 |---|---|
-| `fall_stats.csv` (A) | as v1 (`condition, run, segment, seed, env, fell, time_to_fall_s, fall_after_turn, s_since_turn_end, turning_at_fall, compl_scale`); the 4 present* conditions |
+| `fall_stats.csv` (A) | as v1 (`condition, run, segment, seed, env, fell, time_to_fall_s, fall_after_turn, s_since_turn_end, turning_at_fall, compl_scale`); `rigid_tt` and the 4 present* conditions |
 | `state_start.csv` (A) | as v1 (`condition, real_fall_id, start_offset_s, start_t, seed, env, fell`); real-fall starts only |
-| `gyro_std.csv` (A) | as v1 (`source, condition, seed, segment_type, n_segments, std_x/y/z`), incl. `all_pooled`, `inplace`, and the real rows |
+| `gyro_std.csv` (A) | as v1 (`source, condition, seed, segment_type, n_segments, std_x/y/z`), incl. `all_pooled`, `inplace`, and the real rows; `rigid_tt` and the 4 present* conditions |
 | `compliance_sweep_present.csv` (A) | `c_scale, seed, falls, replays, fall_rate`; scale × present (no hip_pitch), no noise |
 | `summary.md` | tables, v1 previous-fit rows next to v2 |
 | `replay_raw/{run}_{rigid,present}.npz` (B) | seed 0, **envs 0–3**, float32 (`alive` bool). Keys `seg<k>_<name>`, k = walk segment of that log: `t` (T,) s; `phase` (T,4); `quat_wxyz` (T,4,4) torso orientation, world; `q_encoder` (T,4,12) = link + c·τ; `q_link` (T,4,12); `tau_link` (T,4,12) Nm; `contact` (T,4,2) left / right; `alive` (T,4); plus `joint_names` (12,) for the column order. 50 Hz, after each control step. 12 MB in total (no LFS needed). `rigid` = the v1 seed-0 rigid run (same code, seed and settings; v1 stored its raw arrays locally only because `.gitignore` lists `paper_data/replay_raw/`), `present` = `runs/replay_present_s0.json`'s run. None of envs 0–3 fell in either condition. For rigid q_encoder = q_link exactly; for present max \|q_encoder − q_link\| = 6.4 deg (095641) |
@@ -125,6 +126,7 @@ by π about z. Please check this against the CAD.
 ## 7. Run record
 
 - 2026-12-01 19:52–23:00 KST: 12 state starts and 24 replays (`runs_all.out`), all without errors.
+- 2026-12-02 00:00–00:23 KST: 3 `rigid_tt` replays (seeds 0–2; `runs_rigid_tt.out`, appended to `run_v2.sh`), without errors; tables regenerated.
 - `make_tables_v2.py` was also run once at 21:58 for an interim report; the files here are from the final run after 23:00.
 - Render script: the first versions failed (USD edits after `sim.reset()`, replicator orchestrator stalls, paused
   timeline not propagating poses); none of their output is used. A first fall-scene pass (50 Hz record, 60 m floor) was

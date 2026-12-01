@@ -55,4 +55,6 @@ done
 for s in $SEEDS; do
   for c in 0.5 0.75 1.25 1.5; do replay psweep_c$c $s "$P; cfg.joint_series_compliance_scale_range=($c,$c); $NO"; done
 done
+# 12-02: rigid + replay torso noise (as present_tt, compliance 0), the rigid reference for the *_tt conditions
+for s in $SEEDS; do replay rigid_tt $s "cfg.joint_series_compliance={}; $TT"; done
 echo ALLDONE
