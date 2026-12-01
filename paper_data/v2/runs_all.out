@@ -1,0 +1,37 @@
+19:53 state_start present seed 0: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.119 | P err 1s 10.35 deg gz err 1.12 R err 4.87
+19:54 state_start present_tt seed 0: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.153 | P err 1s 10.86 deg gz err 1.24 R err 4.83
+19:54 state_start present_hp seed 0: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.188 | P err 1s 10.63 deg gz err 1.12 R err 4.76
+19:55 state_start present_hp_tt seed 0: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.222 | P err 1s 10.99 deg gz err 1.24 R err 4.87
+19:55 state_start present seed 1: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.108 | P err 1s 10.04 deg gz err 1.12 R err 4.78
+19:56 state_start present_tt seed 1: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.176 | P err 1s 10.50 deg gz err 1.25 R err 4.80
+19:56 state_start present_hp seed 1: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.159 | P err 1s 10.45 deg gz err 1.13 R err 4.70
+19:56 state_start present_hp_tt seed 1: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.273 | P err 1s 11.09 deg gz err 1.25 R err 4.74
+19:57 state_start present seed 2: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.102 | P err 1s 10.22 deg gz err 1.12 R err 4.77
+19:57 state_start present_tt seed 2: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.153 | P err 1s 10.26 deg gz err 1.24 R err 4.93
+19:58 state_start present_hp seed 2: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.176 | P err 1s 10.65 deg gz err 1.12 R err 4.78
+19:58 state_start present_hp_tt seed 2: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.188 | P err 1s 10.44 deg gz err 1.23 R err 4.96
+20:06 replay present seed 0: 4 segments
+20:14 replay present_tt seed 0: 4 segments
+20:21 replay present_hp seed 0: 4 segments
+20:29 replay present_hp_tt seed 0: 4 segments
+20:36 replay present seed 1: 4 segments
+20:44 replay present_tt seed 1: 4 segments
+20:52 replay present_hp seed 1: 4 segments
+21:00 replay present_hp_tt seed 1: 4 segments
+21:07 replay present seed 2: 4 segments
+21:15 replay present_tt seed 2: 4 segments
+21:22 replay present_hp seed 2: 4 segments
+21:30 replay present_hp_tt seed 2: 4 segments
+21:38 replay psweep_c0.5 seed 0: 4 segments
+21:45 replay psweep_c0.75 seed 0: 4 segments
+21:53 replay psweep_c1.25 seed 0: 4 segments
+22:00 replay psweep_c1.5 seed 0: 4 segments
+22:07 replay psweep_c0.5 seed 1: 4 segments
+22:15 replay psweep_c0.75 seed 1: 4 segments
+22:22 replay psweep_c1.25 seed 1: 4 segments
+22:30 replay psweep_c1.5 seed 1: 4 segments
+22:37 replay psweep_c0.5 seed 2: 4 segments
+22:45 replay psweep_c0.75 seed 2: 4 segments
+22:52 replay psweep_c1.25 seed 2: 4 segments
+23:00 replay psweep_c1.5 seed 2: 4 segments
+ALLDONE
