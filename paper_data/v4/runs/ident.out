@@ -1,0 +1,6 @@
+08:54 ident A0:  falls 0
+08:55 ident B0:  falls 4
+09:20 ident A5: [v4] backlash half-gap (rad) {'left_hip_yaw': 0.0, 'right_hip_yaw': 0.0, 'left_hip_roll': 0.008726646192371845, 'right_h falls 0
+09:20 ident B2: [v4] nonlin c (rad/Nm) {'left_hip_yaw': 0.0, 'right_hip_yaw': 0.0, 'left_hip_roll': 0.013000000268220901, 'right_hip_rol falls 13
+09:41 ident B0lin: [v4] nonlin c (rad/Nm) {'left_hip_yaw': 0.0, 'right_hip_yaw': 0.0, 'left_hip_roll': 0.013000000268220901, 'right_hip_rol falls 5
+IDENTDONE
