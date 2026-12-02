@@ -1,0 +1,15 @@
+RIG env 0 yaw0 -124.89 deg target [0.0, 0.0, 0.21729999780654907] (z = hip-pitch joint height at t0) dist 1.8 elev 30.0 fov(h) 40.0 fov(v) 30.54 res 1600x1200 floor 20.0 m grey 0.8
+WROTE /opt/isaac/projects/humanoid_sim/paper_data/v5/imu_fix/v3/render/run5_rigid_env0_az000.mp4 frames 151 fps 60 = 0-2.500 s
+WROTE /opt/isaac/projects/humanoid_sim/paper_data/v5/imu_fix/v3/render/run5_rigid_env0_az090.mp4 frames 151 fps 60 = 0-2.500 s
+RIG env 0 yaw0 -124.89 deg target [0.0, 0.0, 0.21529999375343323] (z = hip-pitch joint height at t0) dist 1.8 elev 30.0 fov(h) 40.0 fov(v) 30.54 res 1600x1200 floor 20.0 m grey 0.8
+WROTE /opt/isaac/projects/humanoid_sim/paper_data/v5/imu_fix/v3/render/run5_present_env0_az000.mp4 frames 151 fps 60 = 0-2.500 s
+WROTE /opt/isaac/projects/humanoid_sim/paper_data/v5/imu_fix/v3/render/run5_present_env0_az090.mp4 frames 151 fps 60 = 0-2.500 s
+RENDERDONE
+WROTE /opt/isaac/projects/humanoid_sim/paper_data/v5/imu_fix/v3c/render/run5_s-1.50_present_env0_az045.mp4 frames 151 fps 60 = 0-2.500 s
+WROTE /opt/isaac/projects/humanoid_sim/paper_data/v5/imu_fix/v3c/render/run5_s-1.50_rigid_env0_az045.mp4 frames 151 fps 60 = 0-2.500 s
+WROTE /opt/isaac/projects/humanoid_sim/paper_data/v5/imu_fix/v3c/render/run5_s-1.00_present_env0_az045.mp4 frames 151 fps 60 = 0-2.500 s
+WROTE /opt/isaac/projects/humanoid_sim/paper_data/v5/imu_fix/v3c/render/run5_s-1.00_rigid_env0_az045.mp4 frames 151 fps 60 = 0-2.500 s
+v2 D render env 5
+WROTE /opt/isaac/projects/humanoid_sim/paper_data/v5/imu_fix/v2/render/fall_rigid.mp4 frames 181 fps 60 env 5 yaw0 156.54 deg cam az 126.54 el 15.0 dist 2.2 fov(h) 30.0 target z 0.22 floor 3.0 m res 1920x1080 start xy [0.0, 0.0]
+WROTE /opt/isaac/projects/humanoid_sim/paper_data/v5/imu_fix/v2/render/fall_present.mp4 frames 181 fps 60 env 5 yaw0 156.54 deg cam az 126.54 el 15.0 dist 2.2 fov(h) 30.0 target z 0.22 floor 3.0 m res 1920x1080 start xy [0.0, 0.0]
+RENDERDONE

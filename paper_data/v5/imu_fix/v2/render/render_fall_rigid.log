@@ -1,0 +1,83 @@
+AppLauncher is deprecated; use isaaclab.app.launch_simulation.
+[INFO]: Running headless because '--viz kit' was not requested. Pass it to open a viewport.
+[INFO]: Using device: cuda:0
+[INFO]: Loading experience file: /opt/isaac/IsaacLab-main/apps/isaaclab.python.headless.rendering.kit
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796204503.029910  142505 descriptor_database.cc:633] File already exists in database: grpc/health/v1/health.proto
+W0000 00:00:1796204503.029935  142505 message.cc:301] Protobuf GeneratedMessageFactory: File is already registered: grpc/health/v1/health.proto
+Loading user config located at: '/opt/isaac/IsaacLab-main/.venv/lib/python3.12/site-packages/isaacsim/kit/data/Kit/IsaacLab/3.0/user.config.json'
+2026-12-02T09:41:42Z [Info] [carb] Logging to file: /opt/isaac/IsaacLab-main/.venv/lib/python3.12/site-packages/isaacsim/kit/logs/Kit/IsaacLab/3.0/kit_20261202_184142.log
+2026-12-02T09:41:42Z [2ms] [Warning] [omni.ext.plugin] [ext: isaaclab_physx] Extensions config 'extension.toml' doesn't exist '/opt/isaac/IsaacLab-main/source/isaaclab_physx' or '/opt/isaac/IsaacLab-main/source/isaaclab_physx/config'
+2026-12-02T09:41:42Z [2ms] [Warning] [omni.ext.plugin] [ext: isaaclab_tasks_experimental] Extensions config 'extension.toml' doesn't exist '/opt/isaac/IsaacLab-main/source/isaaclab_tasks_experimental' or '/opt/isaac/IsaacLab-main/source/isaaclab_tasks_experimental/config'
+2026-12-02T09:41:42Z [2ms] [Warning] [omni.ext.plugin] [ext: isaaclab_teleop] Extensions config 'extension.toml' doesn't exist '/opt/isaac/IsaacLab-main/source/isaaclab_teleop' or '/opt/isaac/IsaacLab-main/source/isaaclab_teleop/config'
+2026-12-02T09:41:42Z [2ms] [Warning] [omni.ext.plugin] [ext: isaaclab_ov] Extensions config 'extension.toml' doesn't exist '/opt/isaac/IsaacLab-main/source/isaaclab_ov' or '/opt/isaac/IsaacLab-main/source/isaaclab_ov/config'
+2026-12-02T09:41:42Z [2ms] [Warning] [omni.ext.plugin] [ext: isaaclab_tasks] Extensions config 'extension.toml' doesn't exist '/opt/isaac/IsaacLab-main/source/isaaclab_tasks' or '/opt/isaac/IsaacLab-main/source/isaaclab_tasks/config'
+2026-12-02T09:41:42Z [2ms] [Warning] [omni.ext.plugin] [ext: isaaclab_contrib] Extensions config 'extension.toml' doesn't exist '/opt/isaac/IsaacLab-main/source/isaaclab_contrib' or '/opt/isaac/IsaacLab-main/source/isaaclab_contrib/config'
+2026-12-02T09:41:42Z [2ms] [Warning] [omni.ext.plugin] [ext: isaaclab_assets] Extensions config 'extension.toml' doesn't exist '/opt/isaac/IsaacLab-main/source/isaaclab_assets' or '/opt/isaac/IsaacLab-main/source/isaaclab_assets/config'
+2026-12-02T09:41:42Z [4ms] [Warning] [omni.ext.plugin] [ext: isaaclab_newton] Extensions config 'extension.toml' doesn't exist '/opt/isaac/IsaacLab-main/source/isaaclab_newton' or '/opt/isaac/IsaacLab-main/source/isaaclab_newton/config'
+2026-12-02T09:41:42Z [4ms] [Warning] [omni.ext.plugin] [ext: isaaclab_visualizers] Extensions config 'extension.toml' doesn't exist '/opt/isaac/IsaacLab-main/source/isaaclab_visualizers' or '/opt/isaac/IsaacLab-main/source/isaaclab_visualizers/config'
+2026-12-02T09:41:42Z [5ms] [Warning] [omni.ext.plugin] [ext: _isaaclab_testing] Extensions config 'extension.toml' doesn't exist '/opt/isaac/IsaacLab-main/source/_isaaclab_testing' or '/opt/isaac/IsaacLab-main/source/_isaaclab_testing/config'
+2026-12-02T09:41:42Z [5ms] [Warning] [omni.ext.plugin] [ext: isaaclab_experimental] Extensions config 'extension.toml' doesn't exist '/opt/isaac/IsaacLab-main/source/isaaclab_experimental' or '/opt/isaac/IsaacLab-main/source/isaaclab_experimental/config'
+2026-12-02T09:41:42Z [5ms] [Warning] [omni.ext.plugin] [ext: isaaclab] Extensions config 'extension.toml' doesn't exist '/opt/isaac/IsaacLab-main/source/isaaclab' or '/opt/isaac/IsaacLab-main/source/isaaclab/config'
+2026-12-02T09:41:42Z [5ms] [Warning] [omni.ext.plugin] [ext: isaaclab_mimic] Extensions config 'extension.toml' doesn't exist '/opt/isaac/IsaacLab-main/source/isaaclab_mimic' or '/opt/isaac/IsaacLab-main/source/isaaclab_mimic/config'
+2026-12-02T09:41:42Z [5ms] [Warning] [omni.ext.plugin] [ext: isaaclab_ppisp] Extensions config 'extension.toml' doesn't exist '/opt/isaac/IsaacLab-main/source/isaaclab_ppisp' or '/opt/isaac/IsaacLab-main/source/isaaclab_ppisp/config'
+2026-12-02T09:41:42Z [5ms] [Warning] [omni.ext.plugin] [ext: isaaclab_rl] Extensions config 'extension.toml' doesn't exist '/opt/isaac/IsaacLab-main/source/isaaclab_rl' or '/opt/isaac/IsaacLab-main/source/isaaclab_rl/config'
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 595.99.02     | Graphics API: Vulkan
+|==================================================Warning: Possible version incompatibility. Attempting to load carb::ujitso::IFactory with version v0.3 against v0.2.
+[ISAACLAB] KitLauncher initialization complete
+[INFO]: Registered backend 'physx' for factory Articulation.
+[INFO]: Simulation parameters for joints in /World/Robot:
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|                                                          Simulation Joint Information (Prim path: /World/Robot)                                                         |
++-------+-------------------+-----------+---------+----------+-----------------+------------------+------------------+------------------+-----------------+---------------+
+| Index | Name              | Stiffness | Damping | Armature | Static Friction | Dynamic Friction | Viscous Friction | Position Limits  | Velocity Limits | Effort Limits |
++-------+-------------------+-----------+---------+----------+-----------------+------------------+------------------+------------------+-----------------+---------------+
+|   0   | left_hip_yaw      |   80.140  |  1.152  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.785, 0.785]  |      30.000     |     23.700    |
+|   1   | right_hip_yaw     |   80.140  |  1.152  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.785, 0.785]  |      30.000     |     23.700    |
+|   2   | left_hip_roll     |   72.130  |  1.302  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.785, 0.785]  |      30.000     |     23.700    |
+|   3   | right_hip_roll    |   72.130  |  1.302  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.785, 0.785]  |      30.000     |     23.700    |
+|   4   | left_hip_pitch    |   72.130  |  1.002  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.349, 1.222]  |      30.000     |     23.700    |
+|   5   | right_hip_pitch   |   72.130  |  1.002  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.349, 1.222]  |      30.000     |     23.700    |
+|   6   | left_knee         |  100.170  |  1.302  |  0.000   |      0.000      |      0.000       |      0.000       | [-1.658, -0.087] |      30.000     |     23.700    |
+|   7   | right_knee        |  100.170  |  1.302  |  0.000   |      0.000      |      0.000       |      0.000       | [-1.658, -0.087] |      30.000     |     23.700    |
+|   8   | left_ankle_pitch  |   30.000  |  0.300  |  0.000   |      0.000      |      0.000       |      0.000       | [-1.222, 0.349]  |      5.000      |     24.000    |
+|   9   | right_ankle_pitch |   30.000  |  0.300  |  0.000   |      0.000      |      0.000       |      0.000       | [-1.222, 0.349]  |      5.000      |     24.000    |
+|   10  | left_ankle_roll   |   27.000  |  0.400  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.785, 0.785]  |      5.000      |     24.000    |
+|   11  | right_ankle_roll  |   27.000  |  0.400  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.785, 0.785]  |      5.000      |     24.000    |
++-------+-------------------+-----------+---------+----------+-----------------+------------------+------------------+------------------+-----------------+---------------+
+/opt/isaac/projects/humanoid_sim/paper_data/v5/imu_fix/v2/scripts/render_sim.py:92: DeprecationWarning: Articulation.set_joint_position_target_index is deprecated. Use articulation.actuators.target_command.set_position_index instead.
+  robot.set_joint_position_target_index(target=torch.as_tensor(q, device=dev, dtype=torch.float32)[None], env_ids=ids); robot.write_data_to_sim()
+===========================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA GeForce RTX 5070 Ti       | Yes: 0 |     | 16303   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2c05      | 843119b2.. |
+|     |                                  |        |     |            | 2         |            |
+|=============================================================================================|
+| OS: 24.04.5 LTS (Noble Numbat) ubuntu, Version: 24.04.5, Kernel: 7.0.0-44-generic
+| XServer Vendor: The X.Org Foundation, XServer Version: 12101011 (1.21.1.11)
+| Processor: Intel(R) Core(TM) Ultra 9 285K
+| Cores: 24 | Logical Cores: 24
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 63999 | Free Memory: 45440
+| Total Page/Swap (MB): 8191 | Free Page/Swap: 8191
+|---------------------------------------------------------------------------------------------|
+2026-12-02T09:41:43Z [870ms] [Warning] [omni.rtx] CPU performance profile is set to powersave. This profile sets the CPU to the lowest frequency reducing performance.
+2026-12-02T09:41:44Z [1,327ms] [Warning] [omni.log] Source: omni.hydra was already registered.
+2026-12-02T09:41:44Z [1,575ms] [Warning] [pxr.Semantics] pxr.Semantics is deprecated - please use Semantics instead
+2026-12-02T09:41:44Z [1,615ms] [Warning] [omni.replicator.core.scripts.extension] No material configuration file, adding configuration to material settings directly.
+2026-12-02T09:41:45Z [2,418ms] [Warning] [rtx.hydra] RenderDelegate : Warning /rtx/hydra/readTransformsFromFabricInRenderDelegate and geometry streaming are enabled together but this can cause issues with dynamic objects not streaming correctly due to problems in the transform update.
+2026-12-02T09:41:47Z [4,157ms] [Warning] [isaaclab.sim.schemas.schemas] Skipping fragment updates on instanced prims matched by '/World/Robot(/.*)?': ['/World/Robot/pelvis/collisions/pelvis/node_STL_BINARY_', '/World/Robot/left_hip_rotation/collisions/left_hip_rotation/node_STL_BINARY_', '/World/Robot/left_hip/collisions/left_hip/node_STL_BINARY_', '/World/Robot/left_thigh/collisions/left_thigh/node_STL_BINARY_', '/World/Robot/left_shin/collisions/left_shin/node_STL_BINARY_', '/World/Robot/left_foot_rotation/collisions/left_foot_rotation/node_STL_BINARY_', '/World/Robot/left_foot_link/collisions/left_foot/node_STL_BINARY_', '/World/Robot/right_hip_rotation/collisions/right_hip_rotation/node_STL_BINARY_', '/World/Robot/right_hip/collisions/right_hip/node_STL_BINARY_', '/World/Robot/right_thigh/collisions/right_thigh/node_STL_BINARY_', '/World/Robot/right_shin/collisions/right_shin/node_STL_BINARY_', '/World/Robot/right_foot_rotation/collisions/right_foot_rotation/node_STL_BINARY_', '/World/Robot/right_foot_link/collisions/right_foot/node_STL_BINARY_'].
+2026-12-02T09:41:47Z [4,157ms] [Warning] [isaaclab.sim.schemas.schemas] No collision targets matched expression '/World/Robot(/.*)?'; nothing was authored.
+2026-12-02T09:41:47Z [4,451ms] [Warning] [omni.fabric.plugin] Warning: attribute material:binding not found for path /World/Robot/right_foot
+
+2026-12-02T09:41:47Z [4,574ms] [Warning] [omni.usd] Encountered USD Warnings but USD Diagnostics are currently muted. To view USD Warnings, please set the '/persistent/app/usd/muteUsdDiagnostics' setting to false in Preferences page.
+2026-12-02T09:41:47Z [5,010ms] [Warning] [omni.replicator.core.scripts.annotators] omni.hydra.engine.stats is not installed, assuming single GPU
+2026-12-02T09:41:48Z [5,127ms] [Warning] [omni.syntheticdata.plugin] OgnSdPostRenderVarToHost : rendervar copy from texture directly to host buffer is counter-performant. Please use copy from texture to device buffer first.
+WROTE /opt/isaac/projects/humanoid_sim/paper_data/v5/imu_fix/v2/render/fall_rigid.mp4 frames 181 fps 60 env 5 yaw0 156.54 deg cam az 126.54 el 15.0 dist 2.2 fov(h) 30.0 target z 0.22 floor 3.0 m res 1920x1080 start xy [0.0, 0.0]
+[INFO]: SimulationContext cleared
+2026-12-02T09:41:48Z [5,226ms] [Warning] [omni.kit.material.library.material_extensions] Could not initialize context menu integration: No module named 'omni.kit.context_menu'

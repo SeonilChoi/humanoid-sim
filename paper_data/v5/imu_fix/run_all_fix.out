@@ -1,0 +1,76 @@
+12-02 17:55 start
+17:55:41 run5_main_rigid: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.125 | P err 1s 10.51 deg gz err 1.20 R err 7.26   PRE 182228 t  218.2 fall in 0.90s g2 -0.40 sim falls 1/8 at [1.3] 
+17:56:06 run5_main_present: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.125 | P err 1s 8.83 deg gz err 1.18 R err 5.91   PRE 182228 t  218.2 fall in 0.90s g2 -0.40 sim falls 1/8 at [1.96] 
+17:56:31 run5_main_rigid_tt: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.000 | P err 1s 11.36 deg gz err 1.19 R err 7.33   PRE 182228 t  218.2 fall in 0.90s g2 -0.40 sim falls 0/8 at [] 
+17:56:56 run5_main_present_tt: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.125 | P err 1s 10.33 deg gz err 1.23 R err 6.76   PRE 182228 t  218.2 fall in 0.90s g2 -0.40 sim falls 1/8 at [1.84] 
+17:57:21 run5_m0.5_rigid: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.000 | P err 1s 6.20 deg gz err 0.96 R err 2.24   PRE 182228 t  217.7 fall in 1.40s g2 -0.40 sim falls 0/8 at [] 
+17:57:46 run5_m0.5_present: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.125 | P err 1s 6.13 deg gz err 0.91 R err 3.80   PRE 182228 t  217.7 fall in 1.40s g2 -0.40 sim falls 1/8 at [2.24] 
+17:58:11 run5_m0.5_rigid_tt: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.000 | P err 1s 5.97 deg gz err 1.05 R err 2.44   PRE 182228 t  217.7 fall in 1.40s g2 -0.40 sim falls 0/8 at [] 
+17:58:35 run5_m0.5_present_tt: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.000 | P err 1s 5.73 deg gz err 0.97 R err 3.71   PRE 182228 t  217.7 fall in 1.40s g2 -0.40 sim falls 0/8 at [] 
+17:59:00 run5_p0.5_rigid: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.000 | P err 1s 24.45 deg gz err 1.11 R err 6.36   PRE 182228 t  218.7 fall in 0.40s g2 -0.40 sim falls 0/8 at [] 
+17:59:25 run5_p0.5_present: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.500 | P err 1s 21.83 deg gz err 1.12 R err 5.75   PRE 182228 t  218.7 fall in 0.40s g2 -0.40 sim falls 4/8 at [1.66, 1.74, 2.16, 1.8] 
+17:59:50 run5_p0.5_rigid_tt: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.000 | P err 1s 27.10 deg gz err 1.11 R err 6.20   PRE 182228 t  218.7 fall in 0.40s g2 -0.40 sim falls 0/8 at [] 
+18:00:15 run5_p0.5_present_tt: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.500 | P err 1s 22.69 deg gz err 1.17 R err 5.52   PRE 182228 t  218.7 fall in 0.40s g2 -0.40 sim falls 4/8 at [1.42, 1.42, 1.82, 1.44] 
+18:00:39 run4_main_rigid: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.000 | P err 1s 3.79 deg gz err 0.55 R err 4.62   PRE 180211 t  298.6 fall in 1.44s g2 +0.00 sim falls 0/8 at [] 
+18:01:04 run4_main_present: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.000 | P err 1s 4.16 deg gz err 0.61 R err 4.49   PRE 180211 t  298.6 fall in 1.44s g2 +0.00 sim falls 0/8 at [] 
+18:01:29 run4_main_rigid_tt: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.000 | P err 1s 4.97 deg gz err 0.63 R err 4.92   PRE 180211 t  298.6 fall in 1.44s g2 +0.00 sim falls 0/8 at [] 
+18:01:54 run4_main_present_tt: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.000 | P err 1s 5.47 deg gz err 0.68 R err 4.81   PRE 180211 t  298.6 fall in 1.44s g2 +0.00 sim falls 0/8 at [] 
+18:02:18 run4_m0.5_rigid: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.000 | P err 1s 6.64 deg gz err 0.57 R err 3.31   PRE 180211 t  298.1 fall in 1.94s g2 +0.00 sim falls 0/8 at [] 
+18:02:43 run4_m0.5_present: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.250 | P err 1s 9.89 deg gz err 0.61 R err 4.63   PRE 180211 t  298.1 fall in 1.94s g2 +0.00 sim falls 2/8 at [1.6, 1.28] 
+18:03:08 run4_m0.5_rigid_tt: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.000 | P err 1s 7.26 deg gz err 0.62 R err 3.23   PRE 180211 t  298.1 fall in 1.94s g2 +0.00 sim falls 0/8 at [] 
+18:03:33 run4_m0.5_present_tt: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.250 | P err 1s 10.91 deg gz err 0.73 R err 4.95   PRE 180211 t  298.1 fall in 1.94s g2 +0.00 sim falls 2/8 at [1.34, 1.04] 
+18:03:58 run4_p0.5_rigid: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.000 | P err 1s 11.25 deg gz err 0.67 R err 8.41   PRE 180211 t  299.1 fall in 0.94s g2 +0.00 sim falls 0/8 at [] 
+18:04:22 run4_p0.5_present: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.125 | P err 1s 7.82 deg gz err 0.65 R err 4.96   PRE 180211 t  299.1 fall in 0.94s g2 +0.00 sim falls 1/8 at [1.56] 
+18:04:47 run4_p0.5_rigid_tt: SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.000 | P err 1s 10.85 deg gz err 0.72 R err 7.21   PRE 180211 t  299.1 fall in 0.94s g2 +0.00 sim falls 0/8 at [] 
+18:04:51 run4_p0.5_present_tt: 
+ALLDONE
+18:05:16 run5_s-1.50_rigid: [ss] SS_AT 182228:218.22: segment 2 row 1301 log t 218.2225 (segment 192.20-219.76 s)   PRE 182228 t  218.2 fall in 0.90s g2 -0.40 sim falls 1/64 at [1.34] 
+18:05:42 run5_s-1.50_present: [ss] SS_AT 182228:218.22: segment 2 row 1301 log t 218.2225 (segment 192.20-219.76 s)   PRE 182228 t  218.2 fall in 0.90s g2 -0.40 sim falls 3/64 at [1.56, 1.86, 1.86] 
+18:06:08 run5_s-1.25_rigid: [ss] SS_AT 182228:218.47: segment 2 row 1313 log t 218.4613 (segment 192.20-219.76 s)   PRE 182228 t  218.5 fall in 0.66s g2 -0.40 sim falls 0/64 at [] 
+18:06:33 run5_s-1.25_present: [ss] SS_AT 182228:218.47: segment 2 row 1313 log t 218.4613 (segment 192.20-219.76 s)   PRE 182228 t  218.5 fall in 0.66s g2 -0.40 sim falls 6/64 at [1.42, 1.44, 1.6, 1.3, 1.36, 2.08] 
+18:06:59 run5_s-1.00_rigid: [ss] SS_AT 182228:218.72: segment 2 row 1326 log t 218.7225 (segment 192.20-219.76 s)   PRE 182228 t  218.7 fall in 0.40s g2 -0.40 sim falls 2/64 at [2.22, 1.54] 
+18:07:25 run5_s-1.00_present: [ss] SS_AT 182228:218.72: segment 2 row 1326 log t 218.7225 (segment 192.20-219.76 s)   PRE 182228 t  218.7 fall in 0.40s g2 -0.40 sim falls 36/64 at [2.0, 2.18, 1.46, 1.94, 1.36, 1.5, 1.78, 1.36, 2.08, 1.48, 2.06, 1.88, 1.66, 1.88, 1.84, 1.32, 2.08, 1.4, 1.76, 1.6, 1.34, 1.9, 2.4, 1.52, 1.48, 1.62, 1.36, 1.62, 2.08, 1.48, 1.94, 1.78, 1.54, 1.58, 1.6, 1.82] 
+ALLDONE
+18:07:51 run5_s-1.50_present: [v4] RNG 440961f0b423e5ab1ff7ea836eb9f50a b5faf6ff05e9294b1c6fed3402916496   PRE 182228 t  218.2 fall in 0.90s g2 -0.40 sim falls 3/64 at [1.56, 1.86, 1.86] 
+18:08:17 run5_s-1.50_rigid: [v4] RNG 02ec85978ed6921e161f53d308fd873c 3661df9d0bd2f5065ba6f6d9c5b9b1b5   PRE 182228 t  218.2 fall in 0.90s g2 -0.40 sim falls 1/64 at [1.34] 
+18:08:43 run5_s-1.50_rigid_paired: [v4] PAIR: rigid reset draws the compliance scale like the compliance condition [v4] RNG 440961f0b423e5ab1ff7ea836eb9f50a b5faf6ff05e9294b1c6fed3402916496   PRE 182228 t  218.2 fall in 0.90s g2 -0.40 sim falls 0/64 at [] 
+18:09:09 run5_s-1.25_present: [v4] RNG 440961f0b423e5ab1ff7ea836eb9f50a b5faf6ff05e9294b1c6fed3402916496   PRE 182228 t  218.5 fall in 0.66s g2 -0.40 sim falls 6/64 at [1.42, 1.44, 1.6, 1.3, 1.36, 2.08] 
+18:09:35 run5_s-1.25_rigid: [v4] RNG 02ec85978ed6921e161f53d308fd873c 3661df9d0bd2f5065ba6f6d9c5b9b1b5   PRE 182228 t  218.5 fall in 0.66s g2 -0.40 sim falls 0/64 at [] 
+18:10:00 run5_s-1.25_rigid_paired: [v4] PAIR: rigid reset draws the compliance scale like the compliance condition [v4] RNG 440961f0b423e5ab1ff7ea836eb9f50a b5faf6ff05e9294b1c6fed3402916496   PRE 182228 t  218.5 fall in 0.66s g2 -0.40 sim falls 0/64 at [] 
+18:10:26 run5_s-1.00_present: [v4] RNG 440961f0b423e5ab1ff7ea836eb9f50a b5faf6ff05e9294b1c6fed3402916496   PRE 182228 t  218.7 fall in 0.40s g2 -0.40 sim falls 36/64 at [2.0, 2.18, 1.46, 1.94, 1.36, 1.5, 1.78, 1.36, 2.08, 1.48, 2.06, 1.88, 1.66, 1.88, 1.84, 1.32, 2.08, 1.4, 1.76, 1.6, 1.34, 1.9, 2.4, 1.52, 1.48, 1.62, 1.36, 1.62, 2.08, 1.48, 1.94, 1.78, 1.54, 1.58, 1.6, 1.82] 
+18:10:52 run5_s-1.00_rigid: [v4] RNG 02ec85978ed6921e161f53d308fd873c 3661df9d0bd2f5065ba6f6d9c5b9b1b5   PRE 182228 t  218.7 fall in 0.40s g2 -0.40 sim falls 2/64 at [2.22, 1.54] 
+18:11:18 run5_s-1.00_rigid_paired: [v4] PAIR: rigid reset draws the compliance scale like the compliance condition [v4] RNG 440961f0b423e5ab1ff7ea836eb9f50a b5faf6ff05e9294b1c6fed3402916496   PRE 182228 t  218.7 fall in 0.40s g2 -0.40 sim falls 2/64 at [1.88, 2.02] 
+PAIRDONE
+18:13 short rigid: [ss] 356 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY steady    starts 308 | real fell   0 | sim fall frac 0.001 | P err 1s 3.73 deg gz err 0.41 R err 3.07 SUMMARY pre-fall  starts  38 | real fell  38 | sim fall frac 0.010 | P err 1s 8.55 deg gz err 0.98 R err 4.63 SUMMARY other     starts  10 | real fell   0 | sim fall frac 0.000 | P err 1s 5.28 deg gz err 0.47 R err 4.57 
+18:16 short present: [ss] 356 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY steady    starts 308 | real fell   0 | sim fall frac 0.017 | P err 1s 4.59 deg gz err 0.43 R err 4.41 SUMMARY pre-fall  starts  38 | real fell  38 | sim fall frac 0.135 | P err 1s 9.80 deg gz err 1.00 R err 4.85 SUMMARY other     starts  10 | real fell   0 | sim fall frac 0.025 | P err 1s 5.74 deg gz err 0.44 R err 4.65 
+SHORTDONE
+18:17 v1 state_start rigid_tt seed 0: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.017 | P err 1s 9.71 deg gz err 1.26 R err 5.29
+18:18 v1 state_start comp1_tt seed 0: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.324 | P err 1s 10.87 deg gz err 1.26 R err 5.15
+18:19 v1 state_start rigid seed 0: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.000 | P err 1s 9.44 deg gz err 1.12 R err 5.17
+18:20 v1 state_start comp1 seed 0: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.227 | P err 1s 10.34 deg gz err 1.14 R err 5.29
+18:21 v1 state_start orig1122_compl seed 0: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.290 | P err 1s 11.75 deg gz err 1.25 R err 5.50
+18:21 v1 state_start rigid_tt seed 1: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.017 | P err 1s 9.92 deg gz err 1.26 R err 5.39
+18:22 v1 state_start comp1_tt seed 1: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.312 | P err 1s 10.76 deg gz err 1.26 R err 5.24
+18:23 v1 state_start rigid seed 1: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.011 | P err 1s 9.48 deg gz err 1.12 R err 5.16
+18:24 v1 state_start comp1 seed 1: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.216 | P err 1s 10.51 deg gz err 1.13 R err 5.07
+18:25 v1 state_start orig1122_compl seed 1: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.290 | P err 1s 11.40 deg gz err 1.26 R err 5.32
+18:26 v1 state_start rigid_tt seed 2: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.034 | P err 1s 9.78 deg gz err 1.26 R err 5.23
+18:27 v1 state_start comp1_tt seed 2: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.233 | P err 1s 10.59 deg gz err 1.23 R err 5.49
+18:28 v1 state_start rigid seed 2: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.000 | P err 1s 9.36 deg gz err 1.12 R err 5.14
+18:29 v1 state_start comp1 seed 2: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.182 | P err 1s 10.19 deg gz err 1.13 R err 5.21
+18:30 v1 state_start orig1122_compl seed 2: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.278 | P err 1s 10.80 deg gz err 1.22 R err 5.57
+18:30 v2 state_start present seed 0: 
+18:30 v2 state_start present_tt seed 0: 
+18:30 v2 state_start present_hp seed 0: 
+18:30 v2 state_start present_hp_tt seed 0: 
+18:30 v2 state_start present seed 1: 
+18:30 v2 state_start present_tt seed 1: 
+18:30 v2 state_start present_hp seed 1: 
+18:30 v2 state_start present_hp_tt seed 1: 
+18:30 v2 state_start present seed 2: 
+18:30 v2 state_start present_tt seed 2: 
+18:30 v2 state_start present_hp seed 2: 
+18:30 v2 state_start present_hp_tt seed 2: 
+18:30 v2 D rigid:   PRE 095641 t   91.0 fall in 1.50s g2 +0.00 sim falls 0/8 at []
+18:31 v2 D present:   PRE 095641 t   91.0 fall in 1.50s g2 +0.00 sim falls 1/8 at [1.86]
+12-02 18:31 FIXDONE

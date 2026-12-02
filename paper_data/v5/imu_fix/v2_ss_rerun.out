@@ -1,0 +1,12 @@
+18:33 v2 state_start present seed 0: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.102 | P err 1s 10.19 deg gz err 1.12 R err 4.78
+18:34 v2 state_start present_tt seed 0: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.114 | P err 1s 10.27 deg gz err 1.23 R err 4.82
+18:35 v2 state_start present_hp seed 0: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.142 | P err 1s 10.36 deg gz err 1.13 R err 4.86
+18:36 v2 state_start present_hp_tt seed 0: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.256 | P err 1s 10.75 deg gz err 1.25 R err 4.85
+18:37 v2 state_start present seed 1: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.125 | P err 1s 9.91 deg gz err 1.13 R err 4.69
+18:38 v2 state_start present_tt seed 1: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.159 | P err 1s 10.16 deg gz err 1.24 R err 4.82
+18:39 v2 state_start present_hp seed 1: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.159 | P err 1s 10.31 deg gz err 1.13 R err 4.66
+18:41 v2 state_start present_hp_tt seed 1: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.239 | P err 1s 10.81 deg gz err 1.25 R err 4.73
+18:42 v2 state_start present seed 2: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.085 | P err 1s 9.74 deg gz err 1.12 R err 4.81
+18:42 v2 state_start present_tt seed 2: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.153 | P err 1s 10.27 deg gz err 1.25 R err 4.93
+18:43 v2 state_start present_hp seed 2: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.159 | P err 1s 10.22 deg gz err 1.12 R err 4.71
+18:44 v2 state_start present_hp_tt seed 2: SUMMARY pre-fall  starts  22 | real fell  22 | sim fall frac 0.193 | P err 1s 10.30 deg gz err 1.23 R err 4.89
