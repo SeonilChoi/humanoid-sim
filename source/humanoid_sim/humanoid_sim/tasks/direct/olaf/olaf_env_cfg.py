@@ -278,6 +278,8 @@ class ArtiH1OlafEnvCfg(ArtiH1VelocityKBEnvCfg):
     # walk_replay of the real g with c x 1.0 + the noise above: 67 % falls (real 3 of 4 walk segments), x 0.75: 33 %; the
     # same regression on the sim gives back c x ~1.15 of the real one -> real ~ 0.85 x these values
     joint_series_compliance_scale_range = (0.6, 1.2)
+    # paper_data v5 (12-02): True = an independent scale per joint (12 draws per episode) instead of one per env
+    joint_series_compliance_per_joint_scale = False
     # robot estimator height: the InEKF z drifts (real 11-21: -1.4..-1.5 mm/s, -0.12 m after 75 s, not reset at the
     # stand <-> walk switch) -> per-episode offset and drift on the actor's estimated height
     est_z_offset_range = (-0.12, 0.01)  # m

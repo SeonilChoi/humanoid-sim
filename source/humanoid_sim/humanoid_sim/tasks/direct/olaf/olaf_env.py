@@ -702,7 +702,8 @@ class ArtiH1OlafEnv(ArtiH1VelocityEnv):
             self.est_z_rate[env_ids] = torch.empty(k, device=dev).uniform_(lo, hi)
         if self.compl_on:
             lo, hi = cfg.joint_series_compliance_scale_range
-            self.compl[env_ids] = self.compl_base * torch.empty(k, 1, device=dev).uniform_(lo, hi)
+            nsc = self.compl_base.shape[1] if getattr(cfg, "joint_series_compliance_per_joint_scale", False) else 1
+            self.compl[env_ids] = self.compl_base * torch.empty(k, nsc, device=dev).uniform_(lo, hi)
             self.tau_last[env_ids] = 0.0
         self.wz_err_ema[env_ids] = 0.0
         self.w_err_ema[env_ids] = 0.0
