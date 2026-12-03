@@ -1,0 +1,8 @@
+check exit 0
+run5_s-1.00_fix_C0_env0 exit 0
+RIG env 0 yaw0 -140.82 deg target [0.0, 0.0, 0.23160000145435333] (z = hip-pitch joint height at t0) dist 1.8 elev 30.0 fov(h) 40.0 fov(v) 30.54 res 1600x1200 floor 20.0 m grey 0.8
+WROTE /opt/isaac/projects/humanoid_sim/paper_data/v6d/render/run5_s-1.00_fix_C0_env0_az060.mp4 frames 151 fps 60 = 0-2.500 s
+run5_s-1.00_fix_C1_env7 exit 0
+RIG env 7 yaw0 -140.82 deg target [0.0, 0.0, 0.22529999911785126] (z = hip-pitch joint height at t0) dist 1.8 elev 30.0 fov(h) 40.0 fov(v) 30.54 res 1600x1200 floor 20.0 m grey 0.8
+WROTE /opt/isaac/projects/humanoid_sim/paper_data/v6d/render/run5_s-1.00_fix_C1_env7_az060.mp4 frames 151 fps 60 = 0-2.500 s
+V6DDONE
