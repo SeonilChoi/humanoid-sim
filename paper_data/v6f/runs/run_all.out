@@ -1,0 +1,10 @@
+run5_s-1.00_own_C1_env0 exit 0
+RIG env 0 yaw0 -140.82 deg target [0.0, 0.0, 0.22509999573230743] (z = hip-pitch joint height at t0) dist 1.8 elev 30.0 fov(h) 40.0 fov(v) 30.54 res 1600x1200 floor 20.0 m grey 0.8
+WROTE /opt/isaac/projects/humanoid_sim/paper_data/v6f/render/run5_s-1.00_own_C1_env0_az060.mp4 frames 151 fps 60 = 0-2.500 s
+run5_s-1.00_own_C1_env9 exit 0
+RIG env 9 yaw0 -140.82 deg target [0.0, 0.0, 0.22509999573230743] (z = hip-pitch joint height at t0) dist 1.8 elev 30.0 fov(h) 40.0 fov(v) 30.54 res 1600x1200 floor 20.0 m grey 0.8
+WROTE /opt/isaac/projects/humanoid_sim/paper_data/v6f/render/run5_s-1.00_own_C1_env9_az060.mp4 frames 151 fps 60 = 0-2.500 s
+12-04 05:31 [short C1 own] 1 min, exit 0 : SUMMARY steady    starts 308 | real fell   0 | sim fall frac 0.006 | P err 1s 4.16 deg gz err 0.42 R err 3.64 SUMMARY pre-fall  starts  38 | real fell  38 | sim
+12-04 05:33 [short C2 own] 1 min, exit 0 : SUMMARY steady    starts 308 | real fell   0 | sim fall frac 0.005 | P err 1s 4.24 deg gz err 0.42 R err 3.42 SUMMARY pre-fall  starts  38 | real fell  38 | sim
+12-04 05:35 [short C3 own] 1 min, exit 0 : SUMMARY steady    starts 308 | real fell   0 | sim fall frac 0.004 | P err 1s 4.61 deg gz err 0.42 R err 3.12 SUMMARY pre-fall  starts  38 | real fell  38 | sim
+V6FDONE
