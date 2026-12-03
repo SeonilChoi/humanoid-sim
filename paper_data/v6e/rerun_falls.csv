@@ -1,0 +1,50 @@
+item,condition,offsets,falls,n,rate_pct,wilson95_lo_pct,wilson95_hi_pct,unit,vs C0: only this / only ref,vs C0: McNemar p,vs C1 own: only this / only ref,vs C1 own: McNemar p,vs C1 stored: only this / only ref,vs C1 stored: McNemar p,own vs stored (same cond): only own / only stored,own vs stored: McNemar p
+Run 5 -1.50 s,C0,stored,0,64,0.0,0.0,5.66,env (64),,,,,,,,
+Run 5 -1.50 s,C1,stored,7,64,10.94,5.4,20.9,env (64),7/0,0.0156,0/0,1.0,,,,
+Run 5 -1.50 s,C1,own,7,64,10.94,5.4,20.9,env (64),7/0,0.0156,,,0/0,1.0,0/0,1.0
+Run 5 -1.50 s,C2,stored,5,64,7.81,3.38,17.02,env (64),5/0,0.0625,0/2,0.5,0/2,0.5,,
+Run 5 -1.50 s,C2,own,4,64,6.25,2.46,15.0,env (64),4/0,0.125,1/4,0.375,1/4,0.375,2/3,1.0
+Run 5 -1.50 s,C3,stored,1,64,1.56,0.28,8.33,env (64),1/0,1.0,1/7,0.0703,1/7,0.0703,,
+Run 5 -1.50 s,C3,own,2,64,3.12,0.86,10.7,env (64),2/0,0.5,1/6,0.125,1/6,0.125,1/0,1.0
+Run 5 -1.25 s,C0,stored,1,64,1.56,0.28,8.33,env (64),,,,,,,,
+Run 5 -1.25 s,C1,stored,6,64,9.38,4.37,18.98,env (64),5/0,0.0625,1/0,1.0,,,,
+Run 5 -1.25 s,C1,own,5,64,7.81,3.38,17.02,env (64),4/0,0.125,,,0/1,1.0,0/1,1.0
+Run 5 -1.25 s,C2,stored,6,64,9.38,4.37,18.98,env (64),5/0,0.0625,1/0,1.0,0/0,1.0,,
+Run 5 -1.25 s,C2,own,5,64,7.81,3.38,17.02,env (64),4/0,0.125,1/1,1.0,0/1,1.0,0/1,1.0
+Run 5 -1.25 s,C3,stored,5,64,7.81,3.38,17.02,env (64),4/0,0.125,1/1,1.0,0/1,1.0,,
+Run 5 -1.25 s,C3,own,4,64,6.25,2.46,15.0,env (64),3/0,0.25,1/2,1.0,0/2,0.5,0/1,1.0
+Run 5 -1.00 s,C0,stored,1,64,1.56,0.28,8.33,env (64),,,,,,,,
+Run 5 -1.00 s,C1,stored,15,64,23.44,14.75,35.13,env (64),14/0,0.000122,4/3,1.0,,,,
+Run 5 -1.00 s,C1,own,14,64,21.88,13.5,33.43,env (64),13/0,0.000244,,,3/4,1.0,3/4,1.0
+Run 5 -1.00 s,C2,stored,6,64,9.38,4.37,18.98,env (64),5/0,0.0625,0/8,0.00781,0/9,0.00391,,
+Run 5 -1.00 s,C2,own,6,64,9.38,4.37,18.98,env (64),5/0,0.0625,0/8,0.00781,0/9,0.00391,1/1,1.0
+Run 5 -1.00 s,C3,stored,5,64,7.81,3.38,17.02,env (64),4/0,0.125,0/9,0.00391,0/10,0.00195,,
+Run 5 -1.00 s,C3,own,8,64,12.5,6.47,22.77,env (64),7/0,0.0156,3/9,0.146,3/10,0.0923,4/1,0.375
+"Table VI Runs 1–3, noise none",C0,stored,1,432,0.23,0.04,1.3,env-start (3 seeds pooled),,,,,,,,
+"Table VI Runs 1–3, noise none",C1,stored,48,432,11.11,8.48,14.42,env-start (3 seeds pooled),47/0,1.42e-14,12/1,0.00342,,,,
+"Table VI Runs 1–3, noise none",C1,own,37,432,8.56,6.28,11.58,env-start (3 seeds pooled),36/0,2.91e-11,,,1/12,0.00342,1/12,0.00342
+"Table VI Runs 1–3, noise none",C2,stored,41,432,9.49,7.07,12.62,env-start (3 seeds pooled),40/0,1.82e-12,9/5,0.424,6/13,0.167,,
+"Table VI Runs 1–3, noise none",C2,own,30,432,6.94,4.91,9.74,env-start (3 seeds pooled),29/0,3.73e-09,2/9,0.0654,2/20,0.000121,2/13,0.00739
+"Table VI Runs 1–3, noise none",C3,stored,43,432,9.95,7.47,13.14,env-start (3 seeds pooled),42/0,4.55e-13,17/11,0.345,10/15,0.424,,
+"Table VI Runs 1–3, noise none",C3,own,32,432,7.41,5.3,10.27,env-start (3 seeds pooled),31/0,9.31e-10,7/12,0.359,4/20,0.00154,5/16,0.0266
+"Table VI Runs 1–5, noise none",C0,stored,2,720,0.28,0.08,1.01,env-start (3 seeds pooled),,,,,,,,
+"Table VI Runs 1–5, noise none",C1,stored,89,720,12.36,10.15,14.97,env-start (3 seeds pooled),87/0,1.29e-26,20/4,0.00154,,,,
+"Table VI Runs 1–5, noise none",C1,own,73,720,10.14,8.14,12.56,env-start (3 seeds pooled),71/0,8.47e-22,,,4/20,0.00154,4/20,0.00154
+"Table VI Runs 1–5, noise none",C2,stored,67,720,9.31,7.39,11.65,env-start (3 seeds pooled),65/0,5.42e-20,10/16,0.327,9/31,0.00068,,
+"Table VI Runs 1–5, noise none",C2,own,59,720,8.19,6.41,10.43,env-start (3 seeds pooled),57/0,1.39e-17,3/17,0.00258,6/36,2.83e-06,8/16,0.152
+"Table VI Runs 1–5, noise none",C3,stored,61,720,8.47,6.65,10.73,env-start (3 seeds pooled),59/0,3.47e-18,20/32,0.126,13/41,0.000175,,
+"Table VI Runs 1–5, noise none",C3,own,53,720,7.36,5.67,9.5,env-start (3 seeds pooled),51/0,8.88e-16,10/30,0.00222,8/44,4.04e-07,13/21,0.229
+"Table VI Runs 1–3, noise tt",C0,stored,2,432,0.46,0.13,1.67,env-start (3 seeds pooled),,,,,,,,
+"Table VI Runs 1–3, noise tt",C1,stored,75,432,17.36,14.08,21.22,env-start (3 seeds pooled),73/0,2.12e-22,14/8,0.286,,,,
+"Table VI Runs 1–3, noise tt",C1,own,69,432,15.97,12.82,19.72,env-start (3 seeds pooled),67/0,1.36e-20,,,8/14,0.286,8/14,0.286
+"Table VI Runs 1–3, noise tt",C2,stored,69,432,15.97,12.82,19.72,env-start (3 seeds pooled),67/0,1.36e-20,12/12,1.0,10/16,0.327,,
+"Table VI Runs 1–3, noise tt",C2,own,67,432,15.51,12.4,19.23,env-start (3 seeds pooled),65/0,5.42e-20,12/14,0.845,9/17,0.169,11/13,0.839
+"Table VI Runs 1–3, noise tt",C3,stored,59,432,13.66,10.74,17.22,env-start (3 seeds pooled),57/0,1.39e-17,15/25,0.154,13/29,0.0195,,
+"Table VI Runs 1–3, noise tt",C3,own,58,432,13.43,10.53,16.97,env-start (3 seeds pooled),56/0,2.78e-17,14/25,0.108,12/29,0.0115,11/12,1.0
+"Table VI Runs 1–5, noise tt",C0,stored,10,720,1.39,0.76,2.54,env-start (3 seeds pooled),,,,,,,,
+"Table VI Runs 1–5, noise tt",C1,stored,128,720,17.78,15.16,20.74,env-start (3 seeds pooled),119/1,1.82e-34,22/12,0.121,,,,
+"Table VI Runs 1–5, noise tt",C1,own,118,720,16.39,13.86,19.27,env-start (3 seeds pooled),109/1,1.71e-31,,,12/22,0.121,12/22,0.121
+"Table VI Runs 1–5, noise tt",C2,stored,118,720,16.39,13.86,19.27,env-start (3 seeds pooled),109/1,1.71e-31,20/20,1.0,16/26,0.164,,
+"Table VI Runs 1–5, noise tt",C2,own,110,720,15.28,12.83,18.09,env-start (3 seeds pooled),101/1,4.06e-29,17/25,0.28,13/31,0.00956,13/21,0.229
+"Table VI Runs 1–5, noise tt",C3,stored,106,720,14.72,12.32,17.5,env-start (3 seeds pooled),97/1,6.25e-28,27/39,0.175,24/46,0.0115,,
+"Table VI Runs 1–5, noise tt",C3,own,100,720,13.89,11.55,16.61,env-start (3 seeds pooled),92/2,4.51e-25,25/43,0.0385,22/50,0.00129,18/24,0.441

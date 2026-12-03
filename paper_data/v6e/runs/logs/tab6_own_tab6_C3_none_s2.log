@@ -1,0 +1,135 @@
+AppLauncher is deprecated; use isaaclab.app.launch_simulation.
+[INFO]: Running headless because '--viz kit' was not requested. Pass it to open a viewport.
+[INFO]: Using device: cuda:0
+[INFO]: Loading experience file: /opt/isaac/IsaacLab-main/apps/isaaclab.python.headless.kit
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796294656.421546  311524 descriptor_database.cc:633] File already exists in database: grpc/health/v1/health.proto
+W0000 00:00:1796294656.421569  311524 message.cc:301] Protobuf GeneratedMessageFactory: File is already registered: grpc/health/v1/health.proto
+Warning: Possible version incompatibility. Attempting to load carb::ujitso::IFactory with version v0.3 against v0.2.
+[ISAACLAB] KitLauncher initialization complete
+Warp 1.17.0 initialized:
+   CUDA Toolkit 12.9, Driver 13.2
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 5070 Ti" (15 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     /home/monster1502/.cache/warp/1.17.0
+[ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each
+[INFO]: Parsing configuration from: arti_h1_olaf.tasks.direct.olaf.olaf_env_cfg:ArtiH1OlafWalkEnvCfg_PLAY
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 2
+	Physics step-size     : 0.0016666666666666668
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+[INFO]: Loading local copy of remote asset 'https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/Environments/Grid/default_ground_plane_checker_v1/default_ground_plane.usda' from '/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/Environments/Grid/default_ground_plane_checker_v1/default_ground_plane.usda'.
+[INFO]: Loading local copy of remote asset 'https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/Environments/Grid/default_ground_plane_checker_v1/Materials/Textures/default_ground_plane_albedo.png' from '/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/Environments/Grid/default_ground_plane_checker_v1/Materials/Textures/default_ground_plane_albedo.png'.
+[INFO]: Loading local copy of remote asset 'https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/Environments/Grid/default_ground_plane_checker_v1/Materials/Textures/default_ground_plane_roughness.png' from '/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/Environments/Grid/default_ground_plane_checker_v1/Materials/Textures/default_ground_plane_roughness.png'.
+[INFO]: Registered backend 'physx' for factory Articulation.
+[INFO]: Registered backend 'physx' for factory Pva.
+[INFO]: Registered backend 'physx' for factory ContactSensor.
+[INFO]: Physics scene prim path: /physicsScene
+[INFO]: Time taken for scene creation Last: 2.609774 s, Mean: 2.609774 s, Std: 0.000000 s, N: 1
+[INFO]: Scene manager: <class InteractiveScene>
+	Number of environments: 512
+	Environment spacing   : 1.0
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : ['/World/ground']
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Simulation parameters for joints in /World/envs/env_.*/Robot:
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|                                                    Simulation Joint Information (Prim path: /World/envs/env_.*/Robot)                                                   |
++-------+-------------------+-----------+---------+----------+-----------------+------------------+------------------+------------------+-----------------+---------------+
+| Index | Name              | Stiffness | Damping | Armature | Static Friction | Dynamic Friction | Viscous Friction | Position Limits  | Velocity Limits | Effort Limits |
++-------+-------------------+-----------+---------+----------+-----------------+------------------+------------------+------------------+-----------------+---------------+
+|   0   | left_hip_yaw      |   80.140  |  1.152  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.785, 0.785]  |      30.000     |     23.700    |
+|   1   | right_hip_yaw     |   80.140  |  1.152  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.785, 0.785]  |      30.000     |     23.700    |
+|   2   | left_hip_roll     |   72.130  |  1.302  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.785, 0.785]  |      30.000     |     23.700    |
+|   3   | right_hip_roll    |   72.130  |  1.302  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.785, 0.785]  |      30.000     |     23.700    |
+|   4   | left_hip_pitch    |   72.130  |  1.002  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.349, 1.222]  |      30.000     |     23.700    |
+|   5   | right_hip_pitch   |   72.130  |  1.002  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.349, 1.222]  |      30.000     |     23.700    |
+|   6   | left_knee         |  100.170  |  1.302  |  0.000   |      0.000      |      0.000       |      0.000       | [-1.658, -0.087] |      30.000     |     23.700    |
+|   7   | right_knee        |  100.170  |  1.302  |  0.000   |      0.000      |      0.000       |      0.000       | [-1.658, -0.087] |      30.000     |     23.700    |
+|   8   | left_ankle_pitch  |   30.000  |  0.300  |  0.000   |      0.000      |      0.000       |      0.000       | [-1.222, 0.349]  |      5.000      |     24.000    |
+|   9   | right_ankle_pitch |   30.000  |  0.300  |  0.000   |      0.000      |      0.000       |      0.000       | [-1.222, 0.349]  |      5.000      |     24.000    |
+|   10  | left_ankle_roll   |   27.000  |  0.400  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.785, 0.785]  |      5.000      |     24.000    |
+|   11  | right_ankle_roll  |   27.000  |  0.400  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.785, 0.785]  |      5.000      |     24.000    |
++-------+-------------------+-----------+---------+----------+-----------------+------------------+------------------+------------------+-----------------+---------------+
+[INFO]: Time taken for simulation start Last: 0.930413 s, Mean: 0.930413 s, Std: 0.000000 s, N: 1
+[INFO]: Event Manager: <EventManager> contains 1 active terms.
++---------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++----------+----------------------------+
+|  Index   | Name                       |
++----------+----------------------------+
+|    0     | physics_material           |
+|    1     | add_pelvis_mass            |
+|    2     | pelvis_com                 |
+|    3     | actuator_gains             |
++----------+----------------------------+
+
+[INFO]: Completed setting up the environment...
+[INFO] actuator model: delay 18.7 ms mean, armature {'hip_yaw': 0.005, 'hip_roll': 0.005, 'hip_pitch': 0.0, 'knee': 0.01, 'ankle_pitch': 0.02, 'ankle_roll': 0.02}, coulomb {'hip_yaw': 0.2, 'hip_roll': 0.15, 'hip_pitch': 0.1, 'knee': 0.1, 'ankle_pitch': 0.3, 'ankle_roll': 0.2}
+[OLAF] mode walk: walk ref 250 clips x 48 bins (period 0.80 s), stand grid (4, 5, 5, 5); thermal gamma_T 0.0108; obs 80, critic 130
+[v6e] ZERO (deg) {'left_ankle_pitch': 2.299, 'right_ankle_pitch': 2.105, 'left_ankle_roll': 1.366, 'right_ankle_roll': 0.649}
+[DR] widen level 0/9 (f 0.00): physics_material={'static_friction_range': (0.7, 1.0), 'dynamic_friction_range': (0.6, 0.9)}, add_pelvis_mass={'mass_distribution_params': (-0.2, 0.2)}, pelvis_com={'com_range': {'x': (-0.005, 0.005), 'y': (-0.005, 0.005), 'z': (-0.005, 0.005)}}, actuator_gains={'stiffness_distribution_params': (0.8, 0.95), 'damping_distribution_params': (0.9, 1.1)}
+[DR] widen level 0: gyro noise 0.010 bias (-0.01, 0.01), accel impact scale (0.0, 0.25) bias (-0.03, 0.03)
+/opt/isaac/projects/humanoid_sim/paper_data/v6e/scripts/paper_state_v6e.py:182: DeprecationWarning: The `default_mass` property will be deprecated in a IsaacLab 4.0. Please use `body_mass` instead. The default value will need to be managed manually.
+  v = getattr(u.robot.data, k); v = v.torch if hasattr(v, "torch") else v; out[f"data.{k}"] = torch.as_tensor(v).float().cpu().numpy()
+/opt/isaac/projects/humanoid_sim/paper_data/v6e/scripts/paper_state_v6e.py:182: DeprecationWarning: The `default_inertia` property will be deprecated in a IsaacLab 4.0. Please use `body_inertia` instead. The default value will need to be managed manually.
+  v = getattr(u.robot.data, k); v = v.torch if hasattr(v, "torch") else v; out[f"data.{k}"] = torch.as_tensor(v).float().cpu().numpy()
+/opt/isaac/projects/humanoid_sim/paper_data/v6e/scripts/paper_state_v6e.py:186: DeprecationWarning: The `root_physx_view` property will be deprecated in a future release. Please use `root_view` instead.
+  out["physx.masses"] = u.robot.root_physx_view.get_masses().cpu().numpy()
+[v3] compl env0 (rad/Nm) {'left_hip_yaw': 0.0, 'right_hip_yaw': 0.0, 'left_hip_roll': 0.0014600000577047467, 'right_hip_roll': 0.0014600000577047467, 'left_hip_pitch': 0.0, 'right_hip_pitch': 0.0, 'left_knee': 0.007899999618530273, 'right_knee': 0.007899999618530273, 'left_ankle_pitch': 0.013399999588727951, 'right_ankle_pitch': 0.013399999588727951, 'left_ankle_roll': 0.019460000097751617, 'right_ankle_roll': 0.019460000097751617} | all envs equal True | tt_std [0.0, 0.0, 0.0] | tt_scale [1.3559000492095947, 1.1509000062942505, 1.6678999662399292, 1.3868999481201172, 1.6232000589370728, 1.2400000095367432, 0.9528999924659729, 1.3372999429702759, 1.2231999635696411, 0.5950999855995178, 1.3609000444412231, 0.9674000144004822, 1.506700038909912, 1.2515000104904175, 1.705199956893921, 1.281000018119812, 1.0845999717712402, 0.9894999861717224, 0.6930000185966492, 1.0534000396728516, 1.2524000406265259, 0.6128000020980835, 1.6952999830245972, 1.0185999870300293, 0.6119999885559082, 1.2480000257492065, 0.5440999865531921, 0.998199999332428, 1.3179999589920044, 1.1901999711990356, 0.6141999959945679, 0.8037999868392944, 1.2597999572753906, 1.4700000286102295, 0.7171000242233276, 0.5424000024795532, 1.5211000442504883, 0.6807000041007996, 1.5994000434875488, 1.417199969291687, 0.7768999934196472, 1.4278000593185425, 0.6610000133514404, 1.6297999620437622, 0.6751999855041504, 0.8288999795913696, 1.725000023841858, 1.0149999856948853, 1.6115000247955322, 1.1226999759674072, 0.7069000005722046, 1.2415000200271606, 0.8701000213623047, 0.5109999775886536, 1.1258000135421753, 0.8514000177383423, 0.7315000295639038, 0.9818999767303467, 1.0146000385284424, 0.8901000022888184, 1.5130000114440918, 1.2768000364303589, 1.6758999824523926, 1.4879000186920166, 1.354099988937378, 0.8144999742507935, 0.8834999799728394, 1.2217999696731567, 0.670799970626831, 0.967199981212616, 0.8676000237464905, 0.7387999892234802, 0.7953000068664551, 0.8734999895095825, 1.7204999923706055, 1.4206000566482544, 0.5041000247001648, 1.2884999513626099, 0.7982000112533569, 0.5544999837875366, 1.208400011062622, 1.1325000524520874, 0.6538000106811523, 1.5556999444961548, 0.5978999733924866, 1.1461999416351318, 1.510599970817566, 1.2654999494552612, 1.1397000551223755, 1.3533999919891357, 0.5573999881744385, 1.0607999563217163, 1.5199999809265137, 1.6437000036239624, 0.8282999992370605, 0.572700023651123, 0.8513000011444092, 0.7038000226020813, 1.7121000289916992, 1.5611000061035156, 0.9557999968528748, 1.340499997138977, 0.6938999891281128, 1.7034000158309937, 0.6614999771118164, 0.9204000234603882, 0.9901000261306763, 1.5254000425338745, 0.7059000134468079, 1.5176000595092773, 1.748900055885315, 1.3796000480651855, 1.6079000234603882, 0.8222000002861023, 1.3461999893188477, 0.7491999864578247, 1.2691999673843384, 1.3322999477386475, 1.4917999505996704, 1.284999966621399, 0.9027000069618225, 1.1360000371932983, 0.8202000260353088, 1.40339994430542, 1.0959999561309814, 1.2409000396728516, 1.4153000116348267, 1.624500036239624, 0.8065000176429749, 0.9517999887466431, 1.4622000455856323, 0.9369000196456909, 1.7121000289916992, 0.953499972820282, 1.688099980354309, 1.3975000381469727, 0.6841999888420105, 0.9560999870300293, 0.6104999780654907, 0.9581999778747559, 1.5111000537872314, 0.7878000140190125, 1.1704000234603882, 1.1398999691009521, 1.7323999404907227, 0.6963000297546387, 0.7562999725341797, 0.7651000022888184, 1.6669000387191772, 1.297700047492981, 0.8622000217437744, 1.6689000129699707, 1.0187000036239624, 1.7257000207901, 1.3876999616622925, 1.2509000301361084, 1.3509999513626099, 1.4115999937057495, 0.6664999723434448, 1.621000051498413, 1.2954000234603882, 0.7049000263214111, 1.3732000589370728, 1.3589999675750732, 1.271399974822998, 1.3101999759674072, 1.4316999912261963, 1.363800048828125, 1.2619999647140503, 1.1629999876022339, 0.5436999797821045, 1.3759000301361084, 0.6959999799728394, 1.3716000318527222, 1.6655000448226929, 0.5019999742507935, 1.3279999494552612, 1.3113000392913818, 1.5470999479293823, 1.5923000574111938, 1.5720000267028809, 1.2127000093460083, 0.8788999915122986, 0.6037999987602234, 0.6445000171661377, 1.5572999715805054, 0.7894999980926514, 1.0015000104904175, 1.61489999294281, 0.819100022315979, 1.5123000144958496, 1.0987999439239502, 1.2467999458312988, 1.3086999654769897, 0.6866999864578247, 0.5386999845504761, 0.5751000046730042, 0.5271999835968018, 1.2431999444961548, 1.4921000003814697, 1.382099986076355, 0.7599999904632568, 0.7279000282287598, 1.3172999620437622, 1.0266000032424927, 1.3605999946594238, 0.6446999907493591, 0.8133999705314636, 1.2508000135421753, 0.6291999816894531, 0.5360999703407288, 0.6345000267028809, 0.5861999988555908, 1.2853000164031982, 1.1572999954223633, 0.9501000046730042, 1.3707000017166138, 0.8402000069618225, 1.2635999917984009, 0.6348000168800354, 1.3280999660491943, 0.830299973487854, 1.6373000144958496, 0.8858000040054321, 0.765500009059906, 0.536300003528595, 0.5321999788284302, 0.756600022315979, 1.684999942779541, 1.1160000562667847, 0.7315999865531921, 1.5765999555587769, 1.6334999799728394, 0.6245999932289124, 1.6038000583648682, 1.1469999551773071, 0.7634000182151794, 0.5335999727249146, 0.7993000149726868, 1.2473000288009644, 1.0808000564575195, 1.4656000137329102, 1.3526999950408936, 0.9211000204086304, 0.7459999918937683, 1.194000005722046, 0.9908999800682068, 0.70660001039505, 1.6538000106811523, 0.9927999973297119, 1.559999942779541, 1.5181000232696533, 1.3127000331878662, 0.5824999809265137, 0.7293000221252441, 0.8668000102043152, 1.7101999521255493, 0.7515000104904175, 1.2146999835968018, 1.667199969291687, 0.5389999747276306, 1.4500999450683594, 1.4875999689102173, 1.4220000505447388, 0.8434000015258789, 1.6536999940872192, 1.1193000078201294, 1.3013999462127686, 0.6486999988555908, 0.7803999781608582, 0.8009999990463257, 1.5235999822616577, 1.0226000547409058, 0.7156000137329102, 1.4797999858856201, 0.8072999715805054, 1.3080999851226807, 1.080899953842163, 1.7396999597549438, 1.4176000356674194, 1.7419999837875366, 0.6744999885559082, 1.094099998474121, 1.5851999521255493, 0.8479999899864197, 1.6122000217437744, 1.5884000062942505, 1.1109999418258667, 1.3011000156402588, 1.1383999586105347, 1.7430000305175781, 1.2050000429153442, 1.7015999555587769, 1.4529000520706177, 0.9276999831199646, 0.8190000057220459, 1.2990000247955322, 1.097000002861023, 0.9488999843597412, 0.7365000247955322, 0.5493999719619751, 1.0090999603271484, 1.2963000535964966, 0.8270999789237976, 0.9419999718666077, 1.538100004196167, 0.7609999775886536, 0.5214999914169312, 1.6949000358581543, 0.9986000061035156, 0.7572000026702881, 1.7246999740600586, 0.6793000102043152, 1.391800045967102, 1.3579000234603882, 1.3667000532150269, 1.1066999435424805, 0.9478999972343445, 1.3854999542236328, 1.6785999536514282, 0.6729000210762024, 1.3212000131607056, 1.2168999910354614, 0.9003000259399414, 1.3812999725341797, 0.527999997138977, 1.4641000032424927, 1.2862000465393066, 1.0920000076293945, 0.6172999739646912, 1.0729000568389893, 1.2659000158309937, 1.6151000261306763, 1.1191999912261963, 1.142799973487854, 0.7088000178337097, 1.726099967956543, 1.655400037765503, 1.2661000490188599, 0.9510999917984009, 1.4263999462127686, 1.6294000148773193, 1.6794999837875366, 0.9300000071525574, 1.0052000284194946, 0.5720999836921692, 0.9807999730110168, 1.5257999897003174, 1.0758999586105347, 1.3456000089645386, 1.2759000062942505, 1.4586000442504883, 0.7961000204086304, 1.6780999898910522, 1.4903000593185425, 1.694000005722046, 1.3207999467849731, 1.0872000455856323, 1.7366000413894653, 1.6220999956130981, 1.3696999549865723, 1.173200011253357, 1.2727999687194824, 1.217900037765503, 1.5476000308990479, 1.0765000581741333, 1.2120000123977661, 1.2278000116348267, 1.7268999814987183, 1.34660005569458, 0.6833999752998352, 1.5166000127792358, 1.4003000259399414, 0.5774999856948853, 1.2863999605178833, 1.108299970626831, 1.2099000215530396, 0.5212000012397766, 1.2675000429153442, 0.7523000240325928, 1.544600009918213, 0.878600001335144, 1.7026000022888184, 0.5048999786376953, 0.8788999915122986, 0.78329998254776, 1.7347999811172485, 1.1893999576568604, 1.6057000160217285, 1.1055999994277954, 0.7318000197410583, 0.9225000143051147, 0.7843999862670898, 1.0374000072479248, 0.6223000288009644, 0.6420999765396118, 0.6376000046730042, 0.8166000247001648, 0.6363999843597412, 0.866100013256073, 1.6083999872207642, 0.9144999980926514, 1.180999994277954, 0.974399983882904, 1.5583000183105469, 1.1628999710083008, 1.2244000434875488, 1.4723999500274658, 1.565000057220459, 1.6212999820709229, 1.3668999671936035, 1.521299958229065, 0.746999979019165, 0.6097999811172485, 1.6152000427246094, 0.7229999899864197, 1.5579999685287476, 1.3385000228881836, 1.5757999420166016, 0.7989000082015991, 0.9850999712944031, 1.6132999658584595, 1.201799988746643, 0.8270000219345093, 0.6186000108718872, 0.5939000248908997, 0.701200008392334, 0.6208000183105469, 0.6011999845504761, 1.2197999954223633, 1.089900016784668, 1.2569999694824219, 1.0708999633789062, 1.6418999433517456, 1.0654000043869019, 0.5044000148773193, 0.7139000296592712, 0.9491000175476074, 1.2684999704360962, 1.2918000221252441, 1.207200050354004, 1.3276000022888184, 0.8180000185966492, 1.0843000411987305, 0.7486000061035156, 1.3741999864578247, 1.337399959564209, 0.8950999975204468, 1.607800006866455, 0.6383000016212463, 0.605400025844574, 1.1409000158309937, 0.7875999808311462, 0.501800000667572, 0.7287999987602234, 1.6309000253677368, 1.1109999418258667, 1.4632999897003174, 0.8666999936103821, 1.3458000421524048, 1.507099986076355, 1.6136000156402588, 0.6453999876976013, 0.5273000001907349, 1.1225999593734741, 1.2764999866485596, 1.4006999731063843, 0.6229000091552734, 1.3980000019073486, 1.2727999687194824, 1.5148999691009521, 1.5332000255584717, 1.125599980354309, 0.6328999996185303, 1.7015999555587769, 1.454200029373169, 1.1008000373840332, 0.9172999858856201, 0.954200029373169, 0.932699978351593, 1.5901999473571777, 1.6984000205993652, 1.1730999946594238, 1.6175999641418457, 0.8697999715805054, 1.1313999891281128, 1.330899953842163, 1.5946999788284302, 0.9753000140190125, 1.6693999767303467, 0.7026000022888184, 1.1102999448776245, 0.8313999772071838, 0.6431999802589417, 1.1229000091552734, 0.9775999784469604, 1.6506999731063843, 1.0152000188827515, 0.910099983215332, 1.3866000175476074, 1.0464999675750732, 0.6074000000953674, 1.2280000448226929, 1.5133999586105347, 0.9124000072479248, 1.4976999759674072, 0.7257000207901001, 0.8460000157356262, 1.020799994468689, 0.9271000027656555, 1.2096999883651733, 1.0717999935150146]
+[ss] batch 1/1 done, sole height check 0.0 mm
+[v4] RNG e4bac6a5701175c8b3830ddb00a0cb47 94c5efa7bbd18335aa7cae732bbcd310
+WROTE /opt/isaac/projects/humanoid_sim/paper_data/v6e/runs/tab6/own/tab6_C3_none_s2_rec.npz
+WROTE /opt/isaac/projects/humanoid_sim/paper_data/v6e/runs/tab6/own/tab6_C3_none_s2_diag.npz
+/opt/isaac/IsaacLab-main/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/opt/isaac/IsaacLab-main/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.079 | P err 1s 8.97 deg gz err 0.99 R err 4.40
+ERRH steady h=0.10s P nan R nan gx nan gy nan
+ERRH steady h=0.20s P nan R nan gx nan gy nan
+ERRH steady h=0.50s P nan R nan gx nan gy nan
+TAUCORR sim vs real torque per joint: left_hip_yaw=+0.14(sim mean +0.05 real -0.24) right_hip_yaw=+0.22(sim mean +0.13 real -0.15) left_hip_roll=+0.85(sim mean -2.87 real -3.13) right_hip_roll=+0.80(sim mean -2.62 real -2.97) left_hip_pitch=+0.23(sim mean +0.29 real +0.08) right_hip_pitch=+0.27(sim mean +0.10 real -0.09) left_knee=+0.60(sim mean +2.23 real +2.02) right_knee=+0.61(sim mean +2.06 real +1.83) left_ankle_pitch=+0.44(sim mean +0.15 real +0.37) right_ankle_pitch=+0.60(sim mean +0.07 real +0.51) left_ankle_roll=+0.03(sim mean +0.60 real +0.05) right_ankle_roll=+0.17(sim mean +0.23 real -0.20)
+ERR05 pre-fall  P 6.307 R 3.855 gx 0.547 gy 0.844 gz 0.892 hip_yaw 2.265 hip_roll 1.541 hip_pitch 3.407 knee 2.375 ankle_pitch 3.554 ankle_roll 2.579
+  PRE 095329 t   59.4 fall in 3.00s g2 +0.35 sim falls 0/8 at []
+  PRE 095329 t   59.9 fall in 2.50s g2 +0.24 sim falls 0/8 at []
+  PRE 095329 t   60.4 fall in 2.00s g2 +0.00 sim falls 0/8 at []
+  PRE 095329 t   60.9 fall in 1.50s g2 +0.00 sim falls 0/8 at []
+  PRE 095329 t   61.4 fall in 1.00s g2 +0.00 sim falls 1/8 at [2.12]
+  PRE 095329 t   61.9 fall in 0.50s g2 +0.00 sim falls 0/8 at []
+  PRE 095641 t   89.5 fall in 3.00s g2 +0.00 sim falls 0/8 at []
+  PRE 095641 t   90.0 fall in 2.50s g2 +0.00 sim falls 0/8 at []
+  PRE 095641 t   90.5 fall in 2.00s g2 +0.00 sim falls 0/8 at []
+  PRE 095641 t   91.0 fall in 1.50s g2 +0.00 sim falls 5/8 at [1.7, 2.04, 1.74, 2.24, 1.88]
+  PRE 095641 t   91.5 fall in 1.00s g2 +0.00 sim falls 0/8 at []
+  PRE 095641 t   92.0 fall in 0.50s g2 +0.00 sim falls 1/8 at [1.9]
+  PRE 100031 t   81.1 fall in 3.00s g2 +0.40 sim falls 0/8 at []
+  PRE 100031 t   81.6 fall in 2.50s g2 +0.00 sim falls 1/8 at [2.06]
+  PRE 100031 t   82.1 fall in 2.00s g2 +0.00 sim falls 0/8 at []
+  PRE 100031 t   82.6 fall in 1.50s g2 +0.16 sim falls 0/8 at []
+  PRE 100031 t   83.1 fall in 1.00s g2 +0.00 sim falls 0/8 at []
+  PRE 100031 t   83.6 fall in 0.50s g2 +0.00 sim falls 5/8 at [1.22, 1.34, 2.74, 2.68, 1.38]
+  PRE 180211 t  297.0 fall in 3.00s g2 -0.02 sim falls 0/8 at []
+  PRE 180211 t  297.5 fall in 2.50s g2 -0.02 sim falls 0/8 at []
+  PRE 180211 t  298.0 fall in 2.00s g2 +0.00 sim falls 0/8 at []
+  PRE 180211 t  298.5 fall in 1.50s g2 +0.00 sim falls 0/8 at []
+  PRE 180211 t  299.0 fall in 1.00s g2 +0.00 sim falls 2/8 at [1.92, 2.46]
+  PRE 180211 t  299.5 fall in 0.50s g2 +0.00 sim falls 0/8 at []
+  PRE 182228 t  216.1 fall in 3.00s g2 +0.00 sim falls 0/8 at []
+  PRE 182228 t  216.6 fall in 2.50s g2 -0.40 sim falls 0/8 at []
+  PRE 182228 t  217.1 fall in 2.00s g2 -0.40 sim falls 0/8 at []
+  PRE 182228 t  217.6 fall in 1.50s g2 -0.40 sim falls 0/8 at []
+  PRE 182228 t  218.1 fall in 1.00s g2 -0.40 sim falls 2/8 at [2.54, 2.94]
+  PRE 182228 t  218.6 fall in 0.50s g2 -0.40 sim falls 2/8 at [2.16, 2.02]
+WROTE /opt/isaac/projects/humanoid_sim/paper_data/v6e/runs/tab6/own/tab6_C3_none_s2.json
+[INFO]: SimulationContext cleared
+Loading user config located at: '/opt/isaac/IsaacLab-main/.venv/lib/python3.12/site-packages/isaacsim/kit/data/Kit/IsaacLab/3.0/user.config.json'
+2026-12-03T10:44:16Z [0ms] [Warning] [omni.usd_config.extension] Enable omni.materialx.libs extension to use MaterialX
+2026-12-03T10:44:19Z [3,062ms] [Warning] [isaaclab.utils.assets] Serving remote assets from the local cache under '/tmp'. Each copy is checked against the server before use; delete the directory to force a full re-download.
+2026-12-03T10:44:20Z [4,137ms] [Warning] [isaaclab.sim.schemas.schemas] Skipping fragment updates on instanced prims matched by '/World/envs/env_0/Robot(/.*)?': ['/World/envs/env_0/Robot/pelvis/collisions/pelvis/node_STL_BINARY_', '/World/envs/env_0/Robot/left_hip_rotation/collisions/left_hip_rotation/node_STL_BINARY_', '/World/envs/env_0/Robot/left_hip/collisions/left_hip/node_STL_BINARY_', '/World/envs/env_0/Robot/left_thigh/collisions/left_thigh/node_STL_BINARY_', '/World/envs/env_0/Robot/left_shin/collisions/left_shin/node_STL_BINARY_', '/World/envs/env_0/Robot/left_foot_rotation/collisions/left_foot_rotation/node_STL_BINARY_', '/World/envs/env_0/Robot/left_foot_link/collisions/left_foot/node_STL_BINARY_', '/World/envs/env_0/Robot/right_hip_rotation/collisions/right_hip_rotation/node_STL_BINARY_', '/World/envs/env_0/Robot/right_hip/collisions/right_hip/node_STL_BINARY_', '/World/envs/env_0/Robot/right_thigh/collisions/right_thigh/node_STL_BINARY_', '/World/envs/env_0/Robot/right_shin/collisions/right_shin/node_STL_BINARY_', '/World/envs/env_0/Robot/right_foot_rotation/collisions/right_foot_rotation/node_STL_BINARY_', '/World/envs/env_0/Robot/right_foot_link/collisions/right_foot/node_STL_BINARY_'].
+2026-12-03T10:44:20Z [4,137ms] [Warning] [isaaclab.sim.schemas.schemas] No collision targets matched expression '/World/envs/env_0/Robot(/.*)?'; nothing was authored.
+2026-12-03T10:44:21Z [4,952ms] [Warning] [usdrt.population.plugin] Last global time was not created. Did you call setEnableUsdNoticeHandling?

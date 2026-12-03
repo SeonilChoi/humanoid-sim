@@ -1,0 +1,31 @@
+# v6e checks (item 1 re-runs)
+
+- paper_state_v6e.py with the stored offsets, Run 5 −1.00 s C2 fix vs v6c: max |Δq| 0.0e+00 (600 Hz pelvis quaternion, 1501 × 64)
+- same, Table VI C2 none seed 0 vs v6c: per-env outcomes identical, max |Δ P_err_1s| 0.0e+00
+- RNG digests Run 5 -1.50 C1: own vs v6c stored identical
+- RNG digests Run 5 -1.50 C2: own vs v6c stored identical
+- RNG digests Run 5 -1.50 C3: own vs v6c stored identical
+- RNG digests Run 5 -1.25 C1: own vs v6c stored identical
+- RNG digests Run 5 -1.25 C2: own vs v6c stored identical
+- RNG digests Run 5 -1.25 C3: own vs v6c stored identical
+- RNG digests Run 5 -1.00 C1: own vs v6c stored identical
+- RNG digests Run 5 -1.00 C2: own vs v6c stored identical
+- RNG digests Run 5 -1.00 C3: own vs v6c stored identical
+- RNG digests Table VI none seed 0 C1: own vs v6c stored identical
+- RNG digests Table VI none seed 0 C2: own vs v6c stored identical
+- RNG digests Table VI none seed 0 C3: own vs v6c stored identical
+- RNG digests Table VI none seed 1 C1: own vs v6c stored identical
+- RNG digests Table VI none seed 1 C2: own vs v6c stored identical
+- RNG digests Table VI none seed 1 C3: own vs v6c stored identical
+- RNG digests Table VI none seed 2 C1: own vs v6c stored identical
+- RNG digests Table VI none seed 2 C2: own vs v6c stored identical
+- RNG digests Table VI none seed 2 C3: own vs v6c stored identical
+- RNG digests Table VI tt seed 0 C1: own vs v6c stored identical
+- RNG digests Table VI tt seed 0 C2: own vs v6c stored identical
+- RNG digests Table VI tt seed 0 C3: own vs v6c stored identical
+- RNG digests Table VI tt seed 1 C1: own vs v6c stored identical
+- RNG digests Table VI tt seed 1 C2: own vs v6c stored identical
+- RNG digests Table VI tt seed 1 C3: own vs v6c stored identical
+- RNG digests Table VI tt seed 2 C1: own vs v6c stored identical
+- RNG digests Table VI tt seed 2 C2: own vs v6c stored identical
+- RNG digests Table VI tt seed 2 C3: own vs v6c stored identical

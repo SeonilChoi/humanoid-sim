@@ -1,0 +1,31 @@
+12-03 19:33 start
+12-03 19:34 [paired C2 stored -1.00 218.72] 0 min, exit 0 :   PRE 182228 t  218.7 fall in 0.40s g2 -0.40 sim falls 6/64 at [1.64, 1.84, 2.12, 2.12, 2.
+12-03 19:34 [tab6 C2 stored none 0] 0 min, exit 0 : SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.092 | P err 1s 8.94 deg gz err 0.98 R err 4.44 
+12-03 19:34 [paired C1 own -1.00 218.72] 0 min, exit 0 :   PRE 182228 t  218.7 fall in 0.40s g2 -0.40 sim falls 10/64 at [2.1, 1.56, 1.78, 2.14, 1.
+12-03 19:35 [paired C1 own -1.25 218.47] 0 min, exit 0 :   PRE 182228 t  218.5 fall in 0.66s g2 -0.40 sim falls 4/64 at [1.58, 1.5, 1.48, 1.48]
+12-03 19:35 [paired C1 own -1.50 218.22] 0 min, exit 0 :   PRE 182228 t  218.2 fall in 0.90s g2 -0.40 sim falls 7/64 at [1.76, 1.72, 2.24, 1.94, 1.
+12-03 19:35 [paired C2 own -1.00 218.72] 0 min, exit 0 :   PRE 182228 t  218.7 fall in 0.40s g2 -0.40 sim falls 6/64 at [2.12, 2.02, 1.8, 1.96, 2.3
+12-03 19:36 [paired C2 own -1.25 218.47] 0 min, exit 0 :   PRE 182228 t  218.5 fall in 0.66s g2 -0.40 sim falls 5/64 at [2.06, 1.78, 2.06, 1.48, 1.
+12-03 19:36 [paired C2 own -1.50 218.22] 0 min, exit 0 :   PRE 182228 t  218.2 fall in 0.90s g2 -0.40 sim falls 1/64 at [1.84]
+12-03 19:36 [paired C3 own -1.00 218.72] 0 min, exit 0 :   PRE 182228 t  218.7 fall in 0.40s g2 -0.40 sim falls 6/64 at [2.3, 2.28, 2.1, 2.02, 2.3,
+12-03 19:37 [paired C3 own -1.25 218.47] 0 min, exit 0 :   PRE 182228 t  218.5 fall in 0.66s g2 -0.40 sim falls 3/64 at [1.52, 1.74, 1.46]
+12-03 19:37 [paired C3 own -1.50 218.22] 0 min, exit 0 :   PRE 182228 t  218.2 fall in 0.90s g2 -0.40 sim falls 0/64 at []
+12-03 19:37 [tab6 C1 own none 0] 0 min, exit 0 : SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.108 | P err 1s 8.87 deg gz err 0.98 R err 4.40 
+12-03 19:38 [tab6 C1 own tt 0] 0 min, exit 0 : SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.150 | P err 1s 9.43 deg gz err 1.13 R err 4.53 
+12-03 19:38 [tab6 C1 own none 1] 0 min, exit 0 : SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.087 | P err 1s 8.50 deg gz err 0.98 R err 4.27 
+12-03 19:39 [tab6 C1 own tt 1] 0 min, exit 0 : SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.188 | P err 1s 9.54 deg gz err 1.11 R err 4.43 
+12-03 19:39 [tab6 C1 own none 2] 0 min, exit 0 : SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.108 | P err 1s 8.72 deg gz err 0.98 R err 4.24 
+12-03 19:40 [tab6 C1 own tt 2] 0 min, exit 0 : SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.154 | P err 1s 9.85 deg gz err 1.13 R err 4.44 
+12-03 19:40 [tab6 C2 own none 0] 0 min, exit 0 : SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.083 | P err 1s 8.90 deg gz err 0.98 R err 4.37 
+12-03 19:40 [tab6 C2 own tt 0] 0 min, exit 0 : SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.142 | P err 1s 9.49 deg gz err 1.13 R err 4.49 
+12-03 19:41 [tab6 C2 own none 1] 0 min, exit 0 : SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.071 | P err 1s 8.49 deg gz err 0.98 R err 4.25 
+12-03 19:41 [tab6 C2 own tt 1] 0 min, exit 0 : SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.175 | P err 1s 9.54 deg gz err 1.11 R err 4.39 
+12-03 19:42 [tab6 C2 own none 2] 0 min, exit 0 : SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.092 | P err 1s 8.72 deg gz err 0.98 R err 4.22 
+12-03 19:42 [tab6 C2 own tt 2] 0 min, exit 0 : SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.142 | P err 1s 9.81 deg gz err 1.13 R err 4.38 
+12-03 19:42 [tab6 C3 own none 0] 0 min, exit 0 : SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.067 | P err 1s 9.04 deg gz err 0.99 R err 4.51 
+12-03 19:43 [tab6 C3 own tt 0] 0 min, exit 0 : SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.117 | P err 1s 9.63 deg gz err 1.13 R err 4.65 
+12-03 19:43 [tab6 C3 own none 1] 0 min, exit 0 : SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.075 | P err 1s 8.68 deg gz err 0.98 R err 4.45 
+12-03 19:44 [tab6 C3 own tt 1] 0 min, exit 0 : SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.179 | P err 1s 9.63 deg gz err 1.11 R err 4.55 
+12-03 19:44 [tab6 C3 own none 2] 0 min, exit 0 : SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.079 | P err 1s 8.97 deg gz err 0.99 R err 4.40 
+12-03 19:45 [tab6 C3 own tt 2] 0 min, exit 0 : SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.121 | P err 1s 9.97 deg gz err 1.14 R err 4.54 
+12-03 19:45 V6ERUNS
