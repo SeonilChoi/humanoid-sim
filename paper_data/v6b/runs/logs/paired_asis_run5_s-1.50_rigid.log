@@ -1,0 +1,107 @@
+AppLauncher is deprecated; use isaaclab.app.launch_simulation.
+[INFO]: Running headless because '--viz kit' was not requested. Pass it to open a viewport.
+[INFO]: Using device: cuda:0
+[INFO]: Loading experience file: /opt/isaac/IsaacLab-main/apps/isaaclab.python.headless.kit
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796234139.691696  201573 descriptor_database.cc:633] File already exists in database: grpc/health/v1/health.proto
+W0000 00:00:1796234139.691724  201573 message.cc:301] Protobuf GeneratedMessageFactory: File is already registered: grpc/health/v1/health.proto
+Warning: Possible version incompatibility. Attempting to load carb::ujitso::IFactory with version v0.3 against v0.2.
+[ISAACLAB] KitLauncher initialization complete
+Warp 1.17.0 initialized:
+   CUDA Toolkit 12.9, Driver 13.2
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 5070 Ti" (15 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     /home/monster1502/.cache/warp/1.17.0
+[ss] SS_AT 182228:218.22: segment 2 row 1301 log t 218.2225 (segment 192.20-219.76 s)
+[ss] 1 starts from 3 segments, horizon 2.5 s, 64 envs each
+[INFO]: Parsing configuration from: arti_h1_olaf.tasks.direct.olaf.olaf_env_cfg:ArtiH1OlafWalkEnvCfg_PLAY
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 0
+	Physics step-size     : 0.0016666666666666668
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+[INFO]: Loading local copy of remote asset 'https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/Environments/Grid/default_ground_plane_checker_v1/default_ground_plane.usda' from '/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/Environments/Grid/default_ground_plane_checker_v1/default_ground_plane.usda'.
+[INFO]: Loading local copy of remote asset 'https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/Environments/Grid/default_ground_plane_checker_v1/Materials/Textures/default_ground_plane_albedo.png' from '/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/Environments/Grid/default_ground_plane_checker_v1/Materials/Textures/default_ground_plane_albedo.png'.
+[INFO]: Loading local copy of remote asset 'https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/Environments/Grid/default_ground_plane_checker_v1/Materials/Textures/default_ground_plane_roughness.png' from '/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/Environments/Grid/default_ground_plane_checker_v1/Materials/Textures/default_ground_plane_roughness.png'.
+[INFO]: Registered backend 'physx' for factory Articulation.
+[INFO]: Registered backend 'physx' for factory Pva.
+[INFO]: Registered backend 'physx' for factory ContactSensor.
+[INFO]: Physics scene prim path: /physicsScene
+[INFO]: Time taken for scene creation Last: 2.028889 s, Mean: 2.028889 s, Std: 0.000000 s, N: 1
+[INFO]: Scene manager: <class InteractiveScene>
+	Number of environments: 64
+	Environment spacing   : 1.0
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : ['/World/ground']
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Simulation parameters for joints in /World/envs/env_.*/Robot:
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|                                                    Simulation Joint Information (Prim path: /World/envs/env_.*/Robot)                                                   |
++-------+-------------------+-----------+---------+----------+-----------------+------------------+------------------+------------------+-----------------+---------------+
+| Index | Name              | Stiffness | Damping | Armature | Static Friction | Dynamic Friction | Viscous Friction | Position Limits  | Velocity Limits | Effort Limits |
++-------+-------------------+-----------+---------+----------+-----------------+------------------+------------------+------------------+-----------------+---------------+
+|   0   | left_hip_yaw      |   80.140  |  1.152  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.785, 0.785]  |      30.000     |     23.700    |
+|   1   | right_hip_yaw     |   80.140  |  1.152  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.785, 0.785]  |      30.000     |     23.700    |
+|   2   | left_hip_roll     |   72.130  |  1.302  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.785, 0.785]  |      30.000     |     23.700    |
+|   3   | right_hip_roll    |   72.130  |  1.302  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.785, 0.785]  |      30.000     |     23.700    |
+|   4   | left_hip_pitch    |   72.130  |  1.002  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.349, 1.222]  |      30.000     |     23.700    |
+|   5   | right_hip_pitch   |   72.130  |  1.002  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.349, 1.222]  |      30.000     |     23.700    |
+|   6   | left_knee         |  100.170  |  1.302  |  0.000   |      0.000      |      0.000       |      0.000       | [-1.658, -0.087] |      30.000     |     23.700    |
+|   7   | right_knee        |  100.170  |  1.302  |  0.000   |      0.000      |      0.000       |      0.000       | [-1.658, -0.087] |      30.000     |     23.700    |
+|   8   | left_ankle_pitch  |   30.000  |  0.300  |  0.000   |      0.000      |      0.000       |      0.000       | [-1.222, 0.349]  |      5.000      |     24.000    |
+|   9   | right_ankle_pitch |   30.000  |  0.300  |  0.000   |      0.000      |      0.000       |      0.000       | [-1.222, 0.349]  |      5.000      |     24.000    |
+|   10  | left_ankle_roll   |   27.000  |  0.400  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.785, 0.785]  |      5.000      |     24.000    |
+|   11  | right_ankle_roll  |   27.000  |  0.400  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.785, 0.785]  |      5.000      |     24.000    |
++-------+-------------------+-----------+---------+----------+-----------------+------------------+------------------+------------------+-----------------+---------------+
+[INFO]: Time taken for simulation start Last: 0.530468 s, Mean: 0.530468 s, Std: 0.000000 s, N: 1
+[INFO]: Event Manager: <EventManager> contains 1 active terms.
++---------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++----------+----------------------------+
+|  Index   | Name                       |
++----------+----------------------------+
+|    0     | physics_material           |
+|    1     | add_pelvis_mass            |
+|    2     | pelvis_com                 |
+|    3     | actuator_gains             |
++----------+----------------------------+
+
+[INFO]: Completed setting up the environment...
+[INFO] actuator model: delay 18.3 ms mean, armature {'hip_yaw': 0.005, 'hip_roll': 0.005, 'hip_pitch': 0.0, 'knee': 0.01, 'ankle_pitch': 0.02, 'ankle_roll': 0.02}, coulomb {'hip_yaw': 0.2, 'hip_roll': 0.15, 'hip_pitch': 0.1, 'knee': 0.1, 'ankle_pitch': 0.3, 'ankle_roll': 0.2}
+[OLAF] mode walk: walk ref 250 clips x 48 bins (period 0.80 s), stand grid (4, 5, 5, 5); thermal gamma_T 0.0108; obs 80, critic 130
+[v4] PAIR: rigid reset draws the compliance scale like the compliance condition
+[DR] widen level 0/9 (f 0.00): physics_material={'static_friction_range': (0.7, 1.0), 'dynamic_friction_range': (0.6, 0.9)}, add_pelvis_mass={'mass_distribution_params': (-0.2, 0.2)}, pelvis_com={'com_range': {'x': (-0.005, 0.005), 'y': (-0.005, 0.005), 'z': (-0.005, 0.005)}}, actuator_gains={'stiffness_distribution_params': (0.8, 0.95), 'damping_distribution_params': (0.9, 1.1)}
+[DR] widen level 0: gyro noise 0.010 bias (-0.01, 0.01), accel impact scale (0.0, 0.25) bias (-0.03, 0.03)
+/opt/isaac/projects/humanoid_sim/paper_data/v6b/scripts/paper_state_v6b.py:182: DeprecationWarning: The `default_mass` property will be deprecated in a IsaacLab 4.0. Please use `body_mass` instead. The default value will need to be managed manually.
+  v = getattr(u.robot.data, k); v = v.torch if hasattr(v, "torch") else v; out[f"data.{k}"] = torch.as_tensor(v).float().cpu().numpy()
+/opt/isaac/projects/humanoid_sim/paper_data/v6b/scripts/paper_state_v6b.py:182: DeprecationWarning: The `default_inertia` property will be deprecated in a IsaacLab 4.0. Please use `body_inertia` instead. The default value will need to be managed manually.
+  v = getattr(u.robot.data, k); v = v.torch if hasattr(v, "torch") else v; out[f"data.{k}"] = torch.as_tensor(v).float().cpu().numpy()
+/opt/isaac/projects/humanoid_sim/paper_data/v6b/scripts/paper_state_v6b.py:186: DeprecationWarning: The `root_physx_view` property will be deprecated in a future release. Please use `root_view` instead.
+  out["physx.masses"] = u.robot.root_physx_view.get_masses().cpu().numpy()
+[v3] compl env0 (rad/Nm) {'left_hip_yaw': 0.0, 'right_hip_yaw': 0.0, 'left_hip_roll': 0.0, 'right_hip_roll': 0.0, 'left_hip_pitch': 0.0, 'right_hip_pitch': 0.0, 'left_knee': 0.0, 'right_knee': 0.0, 'left_ankle_pitch': 0.0, 'right_ankle_pitch': 0.0, 'left_ankle_roll': 0.0, 'right_ankle_roll': 0.0} | all envs equal True | tt_std [0.0, 0.0, 0.0] | tt_scale [1.0282000303268433, 0.7889000177383423, 0.8715999722480774, 1.3504999876022339, 1.069200038909912, 1.291200041770935, 1.728700041770935, 0.5496000051498413, 1.2998000383377075, 0.887499988079071, 1.5145000219345093, 1.4708000421524048, 1.503499984741211, 0.7997999787330627, 0.7365000247955322, 1.4390000104904175, 1.4249000549316406, 1.0924999713897705, 1.5615999698638916, 1.2128000259399414, 1.5161999464035034, 1.458799958229065, 1.4246000051498413, 1.2619999647140503, 1.5887000560760498, 0.7254999876022339, 0.567300021648407, 1.2639000415802002, 0.7487999796867371, 1.5722999572753906, 1.5077999830245972, 0.5716999769210815, 1.0635000467300415, 0.9769999980926514, 1.6806999444961548, 1.3291000127792358, 0.6901000142097473, 1.1404000520706177, 0.5612999796867371, 0.979200005531311, 0.746999979019165, 0.9132000207901001, 0.9699000120162964, 0.8949000239372253, 0.7332000136375427, 0.7193999886512756, 0.6396999955177307, 1.7257000207901, 1.5801000595092773, 1.4652999639511108, 0.9430000185966492, 1.5936000347137451, 0.6704000234603882, 0.8981999754905701, 1.3803999423980713, 1.3874000310897827, 1.0017999410629272, 1.0374000072479248, 1.6620999574661255, 1.3071999549865723, 0.7437000274658203, 1.149399995803833, 1.0952999591827393, 1.0266000032424927]
+[ss] batch 1/1 done, sole height check 0.0 mm
+[v4] RNG 440961f0b423e5ab1ff7ea836eb9f50a b5faf6ff05e9294b1c6fed3402916496
+WROTE /opt/isaac/projects/humanoid_sim/paper_data/v6b/runs/paired/asis/run5_s-1.50_rigid.npz
+WROTE /opt/isaac/projects/humanoid_sim/paper_data/v6b/runs/paired/asis/run5_s-1.50_rigid_diag.npz
+/opt/isaac/IsaacLab-main/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/opt/isaac/IsaacLab-main/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.000 | P err 1s 9.61 deg gz err 1.18 R err 7.34
+ERRH steady h=0.10s P nan R nan gx nan gy nan
+ERRH steady h=0.20s P nan R nan gx nan gy nan
+ERRH steady h=0.50s P nan R nan gx nan gy nan
+TAUCORR sim vs real torque per joint: left_hip_yaw=+0.57(sim mean -0.06 real -0.24) right_hip_yaw=-0.21(sim mean -0.03 real +0.38) left_hip_roll=+0.46(sim mean -1.64 real -1.46) right_hip_roll=+0.34(sim mean -3.84 real -5.27) left_hip_pitch=+0.31(sim mean -0.02 real -0.54) right_hip_pitch=+0.62(sim mean +0.50 real +0.44) left_knee=-0.05(sim mean +1.21 real +0.04) right_knee=+0.41(sim mean +3.05 real +4.73) left_ankle_pitch=+0.63(sim mean +0.00 real +0.92) right_ankle_pitch=+0.45(sim mean -1.73 real -1.04) left_ankle_roll=+0.57(sim mean -0.44 real +0.09) right_ankle_roll=-0.70(sim mean +1.46 real -0.61)
+ERR05 pre-fall  P 5.041 R 9.076 gx 0.900 gy 1.324 gz 1.158 hip_yaw 1.935 hip_roll 3.529 hip_pitch 4.384 knee 5.802 ankle_pitch 5.201 ankle_roll 4.273
+  PRE 182228 t  218.2 fall in 0.90s g2 -0.40 sim falls 0/64 at []
+WROTE /opt/isaac/projects/humanoid_sim/paper_data/v6b/runs/paired/asis/run5_s-1.50_rigid.json
+[INFO]: SimulationContext cleared
+Loading user config located at: '/opt/isaac/IsaacLab-main/.venv/lib/python3.12/site-packages/isaacsim/kit/data/Kit/IsaacLab/3.0/user.config.json'
+2026-12-02T17:55:39Z [0ms] [Warning] [omni.usd_config.extension] Enable omni.materialx.libs extension to use MaterialX
+2026-12-02T17:55:42Z [2,821ms] [Warning] [isaaclab.utils.assets] Serving remote assets from the local cache under '/tmp'. Each copy is checked against the server before use; delete the directory to force a full re-download.
+2026-12-02T17:55:43Z [3,907ms] [Warning] [isaaclab.sim.schemas.schemas] Skipping fragment updates on instanced prims matched by '/World/envs/env_0/Robot(/.*)?': ['/World/envs/env_0/Robot/pelvis/collisions/pelvis/node_STL_BINARY_', '/World/envs/env_0/Robot/left_hip_rotation/collisions/left_hip_rotation/node_STL_BINARY_', '/World/envs/env_0/Robot/left_hip/collisions/left_hip/node_STL_BINARY_', '/World/envs/env_0/Robot/left_thigh/collisions/left_thigh/node_STL_BINARY_', '/World/envs/env_0/Robot/left_shin/collisions/left_shin/node_STL_BINARY_', '/World/envs/env_0/Robot/left_foot_rotation/collisions/left_foot_rotation/node_STL_BINARY_', '/World/envs/env_0/Robot/left_foot_link/collisions/left_foot/node_STL_BINARY_', '/World/envs/env_0/Robot/right_hip_rotation/collisions/right_hip_rotation/node_STL_BINARY_', '/World/envs/env_0/Robot/right_hip/collisions/right_hip/node_STL_BINARY_', '/World/envs/env_0/Robot/right_thigh/collisions/right_thigh/node_STL_BINARY_', '/World/envs/env_0/Robot/right_shin/collisions/right_shin/node_STL_BINARY_', '/World/envs/env_0/Robot/right_foot_rotation/collisions/right_foot_rotation/node_STL_BINARY_', '/World/envs/env_0/Robot/right_foot_link/collisions/right_foot/node_STL_BINARY_'].
+2026-12-02T17:55:43Z [3,907ms] [Warning] [isaaclab.sim.schemas.schemas] No collision targets matched expression '/World/envs/env_0/Robot(/.*)?'; nothing was authored.
+2026-12-02T17:55:44Z [4,259ms] [Warning] [usdrt.population.plugin] Last global time was not created. Did you call setEnableUsdNoticeHandling?

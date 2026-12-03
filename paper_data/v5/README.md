@@ -71,7 +71,7 @@ New env option (commit `6b9cb38`): `joint_series_compliance_per_joint_scale` (de
 
 Launchers: `scripts/train_v5.sh <rigid|comp> <seed>`, `scripts/local_v5.sh` (local: comp 1 from 12-02 17:07 and rigid 1 in
 parallel, then comp 3; rigid 1 was first started at 17:17, stopped at ~27k steps at 18:36 to free GPU memory for the imu_fix
-renders and restarted from scratch at 18:44 — the stopped run is kept in `logs/skrl/olaf_walk_v5_discarded/`, not used), `scripts/server_v5.sh`. Run directories `logs/skrl/olaf_walk_v5/<time>_ppo_torch_v5_<pol>_s<seed>/`.
+renders and restarted from scratch at 18:44 — the stopped run is kept in `logs/skrl/olaf_walk_v5_discarded/`, not used). On 12-03 00:10 the restarted rigid 1 (~120k steps) was stopped too, on request (local training one run at a time, to free the GPU for v6) and moved to the same folder; `scripts/local_v5_seq.sh` then runs comp 1 (continuing) → rigid 1 (from scratch) → comp 3, one at a time. `scripts/server_v5.sh`. Run directories `logs/skrl/olaf_walk_v5/<time>_ppo_torch_v5_<pol>_s<seed>/`.
 Training curves: `train_curves.csv` (mean total reward, mean episode length, survival reward term, tracking errors, policy std).
 **The termination rate is not logged by the training code**; the mean episode length (time-outs at 1000 steps) is the
 closest logged quantity.

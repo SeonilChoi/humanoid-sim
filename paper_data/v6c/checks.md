@@ -1,0 +1,104 @@
+# v6c checks
+
+## Run 5 / Run 4 starts
+
+- RNG digests Run5 -1.50 asis, C0–C3: identical
+- Run5 -1.50 C0 as-is vs v6 item 2: max |Δq| 0.0e+00
+- Run5 -1.50 C0 asis vs v6b rigid asis: max |Δq| 0.0e+00
+- Run5 -1.50 C1 as-is vs v6 item 2: max |Δq| 0.0e+00
+- Run5 -1.50 C1 asis vs v6b present asis: max |Δq| 0.0e+00
+- Run5 -1.50 C2 as-is vs v6 item 2: max |Δq| 0.0e+00
+- Run5 -1.50 C3 as-is vs v6 item 2: max |Δq| 0.0e+00
+- RNG digests Run5 -1.25 asis, C0–C3: identical
+- Run5 -1.25 C0 as-is vs v6 item 2: max |Δq| 0.0e+00
+- Run5 -1.25 C0 asis vs v6b rigid asis: max |Δq| 0.0e+00
+- Run5 -1.25 C1 as-is vs v6 item 2: max |Δq| 0.0e+00
+- Run5 -1.25 C1 asis vs v6b present asis: max |Δq| 0.0e+00
+- Run5 -1.25 C2 as-is vs v6 item 2: max |Δq| 0.0e+00
+- Run5 -1.25 C3 as-is vs v6 item 2: max |Δq| 0.0e+00
+- RNG digests Run5 -1.00 asis, C0–C3: identical
+- Run5 -1.00 C0 as-is vs v6 item 2: max |Δq| 0.0e+00
+- Run5 -1.00 C0 asis vs v6b rigid asis: max |Δq| 0.0e+00
+- Run5 -1.00 C1 as-is vs v6 item 2: max |Δq| 0.0e+00
+- Run5 -1.00 C1 asis vs v6b present asis: max |Δq| 0.0e+00
+- Run5 -1.00 C2 as-is vs v6 item 2: max |Δq| 0.0e+00
+- Run5 -1.00 C3 as-is vs v6 item 2: max |Δq| 0.0e+00
+- RNG digests Run5 -1.50 fix, C0–C3: identical
+- Run5 -1.50 C0 fix vs v6b rigid fix: max |Δq| 0.0e+00
+- Run5 -1.50 C1 fix vs v6b present fix: max |Δq| 0.0e+00
+- RNG digests Run5 -1.25 fix, C0–C3: identical
+- Run5 -1.25 C0 fix vs v6b rigid fix: max |Δq| 0.0e+00
+- Run5 -1.25 C1 fix vs v6b present fix: max |Δq| 0.0e+00
+- RNG digests Run5 -1.00 fix, C0–C3: identical
+- Run5 -1.00 C0 fix vs v6b rigid fix: max |Δq| 0.0e+00
+- Run5 -1.00 C1 fix vs v6b present fix: max |Δq| 0.0e+00
+- RNG digests Run4 m0.5 asis, C0–C3: identical
+- Run4 m0.5 C0 as-is vs v6 item 2: max |Δq| 0.0e+00
+- Run4 m0.5 C1 as-is vs v6 item 2: max |Δq| 0.0e+00
+- Run4 m0.5 C2 as-is vs v6 item 2: max |Δq| 0.0e+00
+- Run4 m0.5 C3 as-is vs v6 item 2: max |Δq| 0.0e+00
+- RNG digests Run4 main asis, C0–C3: identical
+- Run4 main C0 as-is vs v6 item 2: max |Δq| 0.0e+00
+- Run4 main C1 as-is vs v6 item 2: max |Δq| 0.0e+00
+- Run4 main C2 as-is vs v6 item 2: max |Δq| 0.0e+00
+- Run4 main C3 as-is vs v6 item 2: max |Δq| 0.0e+00
+- RNG digests Run4 p0.5 asis, C0–C3: identical
+- Run4 p0.5 C0 as-is vs v6 item 2: max |Δq| 0.0e+00
+- Run4 p0.5 C1 as-is vs v6 item 2: max |Δq| 0.0e+00
+- Run4 p0.5 C2 as-is vs v6 item 2: max |Δq| 0.0e+00
+- Run4 p0.5 C3 as-is vs v6 item 2: max |Δq| 0.0e+00
+- RNG digests Run4 m0.5 fix, C0–C3: identical
+- RNG digests Run4 main fix, C0–C3: identical
+- RNG digests Run4 p0.5 fix, C0–C3: identical
+
+## Table VI pre-fall starts
+
+- RNG digests tab6 asis none seed 0, C0–C3: identical
+- tab6 asis none s0 C0 vs v6b rigid: per-env outcomes identical
+- tab6 asis none s0 C1 vs v6b present: per-env outcomes identical
+- RNG digests tab6 asis none seed 1, C0–C3: identical
+- tab6 asis none s1 C0 vs v6b rigid: per-env outcomes identical
+- tab6 asis none s1 C1 vs v6b present: per-env outcomes identical
+- RNG digests tab6 asis none seed 2, C0–C3: identical
+- tab6 asis none s2 C0 vs v6b rigid: per-env outcomes identical
+- tab6 asis none s2 C1 vs v6b present: per-env outcomes identical
+- RNG digests tab6 asis tt seed 0, C0–C3: identical
+- tab6 asis tt s0 C0 vs v6b rigid_tt: per-env outcomes identical
+- tab6 asis tt s0 C1 vs v6b present_tt: per-env outcomes identical
+- RNG digests tab6 asis tt seed 1, C0–C3: identical
+- tab6 asis tt s1 C0 vs v6b rigid_tt: per-env outcomes identical
+- tab6 asis tt s1 C1 vs v6b present_tt: per-env outcomes identical
+- RNG digests tab6 asis tt seed 2, C0–C3: identical
+- tab6 asis tt s2 C0 vs v6b rigid_tt: per-env outcomes identical
+- tab6 asis tt s2 C1 vs v6b present_tt: per-env outcomes identical
+- RNG digests tab6 fix none seed 0, C0–C3: identical
+- tab6 fix none s0 C0 vs v6b rigid: per-env outcomes identical
+- tab6 fix none s0 C1 vs v6b present: per-env outcomes identical
+- RNG digests tab6 fix none seed 1, C0–C3: identical
+- tab6 fix none s1 C0 vs v6b rigid: per-env outcomes identical
+- tab6 fix none s1 C1 vs v6b present: per-env outcomes identical
+- RNG digests tab6 fix none seed 2, C0–C3: identical
+- tab6 fix none s2 C0 vs v6b rigid: per-env outcomes identical
+- tab6 fix none s2 C1 vs v6b present: per-env outcomes identical
+- RNG digests tab6 fix tt seed 0, C0–C3: identical
+- tab6 fix tt s0 C0 vs v6b rigid_tt: per-env outcomes identical
+- tab6 fix tt s0 C1 vs v6b present_tt: per-env outcomes identical
+- RNG digests tab6 fix tt seed 1, C0–C3: identical
+- tab6 fix tt s1 C0 vs v6b rigid_tt: per-env outcomes identical
+- tab6 fix tt s1 C1 vs v6b present_tt: per-env outcomes identical
+- RNG digests tab6 fix tt seed 2, C0–C3: identical
+- tab6 fix tt s2 C0 vs v6b rigid_tt: per-env outcomes identical
+- tab6 fix tt s2 C1 vs v6b present_tt: per-env outcomes identical
+
+## Short horizon
+
+- RNG digests short asis, C0–C3: identical
+- RNG digests short fix, C0–C3: identical
+- short C0 asis vs v6 item 4: 356 / 356 starts, max |Δ| (roll, pitch, joints) 0.0e+00
+- short C0 asis vs v6b rigid asis: 356 / 356 starts, max |Δ| (roll, pitch, joints) 0.0e+00
+- short C1 asis vs v6 item 4: 356 / 356 starts, max |Δ| (roll, pitch, joints) 0.0e+00
+- short C1 asis vs v6b present asis: 356 / 356 starts, max |Δ| (roll, pitch, joints) 0.0e+00
+- short C2 asis vs v6 item 4: 356 / 356 starts, max |Δ| (roll, pitch, joints) 0.0e+00
+- short C3 asis vs v6 item 4: 356 / 356 starts, max |Δ| (roll, pitch, joints) 0.0e+00
+- short C0 fix vs v6b rigid fix: 356 / 356 starts, max |Δ| (roll, pitch, joints) 0.0e+00
+- short C1 fix vs v6b present fix: 356 / 356 starts, max |Δ| (roll, pitch, joints) 0.0e+00

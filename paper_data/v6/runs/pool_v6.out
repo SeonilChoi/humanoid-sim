@@ -1,0 +1,44 @@
+12-03 00:12 pool start P=3
+12-03 00:13 [prefall C2 -1.50 218.22] 0 min, exit 0 : SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.031 | P err 1s 9.86 deg gz err 1.19 R err 6.31   PRE 182228 t  218.2 fall in 0.90s g2 -0.40 sim falls 2/64 at [2.06, 1.96] 
+12-03 00:13 [prefall C2 -1.25 218.47] 0 min, exit 0 : SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.094 | P err 1s 9.75 deg gz err 1.15 R err 2.19   PRE 182228 t  218.5 fall in 0.66s g2 -0.40 sim falls 6/64 at [1.54, 1.48, 1.64, 1.5, 1.44, 1.6] 
+12-03 00:14 [prefall C2 -1.00 218.72] 0 min, exit 0 : SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.188 | P err 1s 20.99 deg gz err 1.04 R err 4.23   PRE 182228 t  218.7 fall in 0.40s g2 -0.40 sim falls 12/64 at [2.2, 2.0, 1.96, 1.86, 1.94, 2.06, 1.76, 1.98, 1.62, 1.52, 2.02, 2.14] 
+12-03 00:15 [prefall C3 -1.50 218.22] 0 min, exit 0 : SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.031 | P err 1s 10.90 deg gz err 1.22 R err 6.56   PRE 182228 t  218.2 fall in 0.90s g2 -0.40 sim falls 2/64 at [1.36, 1.72] 
+12-03 00:16 [prefall C3 -1.25 218.47] 0 min, exit 0 : SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.047 | P err 1s 10.47 deg gz err 1.14 R err 2.11   PRE 182228 t  218.5 fall in 0.66s g2 -0.40 sim falls 3/64 at [1.44, 1.52, 1.54] 
+12-03 00:16 [prefall C3 -1.00 218.72] 0 min, exit 0 : SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.516 | P err 1s 23.71 deg gz err 1.10 R err 6.73   PRE 182228 t  218.7 fall in 0.40s g2 -0.40 sim falls 33/64 at [1.9, 1.88, 1.5, 2.02, 2.0, 1.44, 1.56, 2.02, 2.3, 1.44, 2.08, 1.58, 1.78, 1.46, 1.54, 1.36, 1.5, 1.52, 1.74, 1.32, 2.0, 1.82, 1.98, 2.42, 1.32, 2.3, 2.28, 1.48, 1.34, 1.68, 2.32, 1.82, 1.92] 
+12-03 00:18 [run4 C2 m0.5 298.0814] 0 min, exit 0 : SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.250 | P err 1s 10.60 deg gz err 0.63 R err 4.42   PRE 180211 t  298.1 fall in 1.94s g2 +0.00 sim falls 2/8 at [1.28, 1.22] 
+12-03 00:18 [run4 C2 main 298.5814] 0 min, exit 0 : SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.000 | P err 1s 3.96 deg gz err 0.61 R err 4.18   PRE 180211 t  298.6 fall in 1.44s g2 +0.00 sim falls 0/8 at [] 
+12-03 00:19 [run4 C2 p0.5 299.0814] 0 min, exit 0 : SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.125 | P err 1s 8.23 deg gz err 0.65 R err 5.26   PRE 180211 t  299.1 fall in 0.94s g2 +0.00 sim falls 1/8 at [1.58] 
+12-03 00:20 [run4 C3 m0.5 298.0814] 0 min, exit 0 : SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.000 | P err 1s 5.86 deg gz err 0.53 R err 4.52   PRE 180211 t  298.1 fall in 1.94s g2 +0.00 sim falls 0/8 at [] 
+12-03 00:21 [run4 C3 main 298.5814] 0 min, exit 0 : SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.000 | P err 1s 4.05 deg gz err 0.62 R err 3.81   PRE 180211 t  298.6 fall in 1.44s g2 +0.00 sim falls 0/8 at [] 
+12-03 00:21 [run4 C3 p0.5 299.0814] 0 min, exit 0 : SUMMARY pre-fall  starts   1 | real fell   1 | sim fall frac 0.000 | P err 1s 8.89 deg gz err 0.65 R err 5.37   PRE 180211 t  299.1 fall in 0.94s g2 +0.00 sim falls 0/8 at [] 
+12-03 00:25 [short C2 ] 2 min, exit 0 : [ss] 356 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY steady    starts 308 | real fell   0 | sim fall frac 0.012 | P err 1s 4.53 deg gz err 0.43 R err 4.14 SUMMARY pre-fall  starts  38 |
+12-03 00:27 [short C3 ] 2 min, exit 0 : [ss] 356 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY steady    starts 308 | real fell   0 | sim fall frac 0.010 | P err 1s 4.61 deg gz err 0.43 R err 3.91 SUMMARY pre-fall  starts  38 |
+12-03 01:42 [replay C2 none 0] 75 min, exit 0 : falls 0 0 0 0 32 1 0
+12-03 01:56 restart after the time-out fix (all replay outputs set aside)
+12-03 01:56 pool start P=3
+12-03 03:18 [replay C0 none 0] 79 min, exit 0 : falls 0 0 0 0 0 0 0
+12-03 03:19 [replay C2 none 0] 80 min, exit 0 : falls 0 0 0 0 11 1 0
+12-03 03:19 [replay C1 none 0] 80 min, exit 0 : falls 0 0 2 0 16 4 1
+12-03 04:34 [replay C3 none 0] 75 min, exit 0 : falls 0 0 1 0 10 0 0
+12-03 04:35 [replay C0 tt 0] 75 min, exit 0 : falls 0 0 0 0 9 1 0
+12-03 04:35 [replay C1 tt 0] 76 min, exit 0 : falls 9 18 17 4 30 22 11
+12-03 05:51 [replay C0 none 1] 75 min, exit 0 : falls 0 0 0 0 0 0 0
+12-03 05:51 [replay C2 tt 0] 76 min, exit 0 : falls 9 16 9 3 29 19 7
+12-03 05:52 [replay C3 tt 0] 76 min, exit 0 : falls 7 10 5 1 21 14 5
+12-03 07:13 [replay C1 none 1] 81 min, exit 0 : falls 2 2 2 0 12 2 0
+12-03 07:13 [replay C2 none 1] 81 min, exit 0 : falls 0 0 0 0 9 1 0
+12-03 07:14 [replay C3 none 1] 82 min, exit 0 : falls 1 0 1 0 11 1 0
+12-03 08:33 [replay C0 tt 1] 80 min, exit 0 : falls 0 2 1 0 7 2 1
+12-03 08:34 [replay C1 tt 1] 80 min, exit 0 : falls 8 15 15 4 26 23 5
+12-03 08:36 [replay C2 tt 1] 81 min, exit 0 : falls 10 11 15 2 27 20 6
+12-03 09:48 [replay C0 none 2] 74 min, exit 0 : falls 0 0 0 0 0 0 0
+12-03 09:49 [replay C3 tt 1] 75 min, exit 0 : falls 5 7 14 2 24 14 2
+12-03 09:51 [replay C1 none 2] 74 min, exit 0 : falls 0 0 1 0 13 1 0
+12-03 11:03 [replay C2 none 2] 74 min, exit 0 : falls 0 0 1 0 14 0 0
+12-03 11:04 [replay C3 none 2] 74 min, exit 0 : falls 1 0 0 0 9 1 0
+12-03 11:07 [replay C0 tt 2] 75 min, exit 0 : falls 0 0 0 0 7 2 0
+12-03 12:21 [replay C1 tt 2] 77 min, exit 0 : falls 17 13 19 4 30 22 6
+12-03 12:22 [replay C2 tt 2] 77 min, exit 0 : falls 9 10 14 1 29 18 3
+12-03 12:23 [replay C3 tt 2] 76 min, exit 0 : falls 9 6 8 1 28 19 5
+tables exit 0
+12-03 12:23 V6DONE

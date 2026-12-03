@@ -1,0 +1,44 @@
+paired rigid asis -1.50 218.22
+paired present asis -1.50 218.22
+paired rigid asis -1.25 218.47
+paired present asis -1.25 218.47
+paired rigid asis -1.00 218.72
+paired present asis -1.00 218.72
+paired rigid fix -1.50 218.22
+paired present fix -1.50 218.22
+paired rigid fix -1.25 218.47
+paired present fix -1.25 218.47
+paired rigid fix -1.00 218.72
+paired present fix -1.00 218.72
+short rigid asis
+short present asis
+short rigid fix
+short present fix
+tab6 rigid asis 0
+tab6 present asis 0
+tab6 rigid_tt asis 0
+tab6 present_tt asis 0
+tab6 rigid fix 0
+tab6 present fix 0
+tab6 rigid_tt fix 0
+tab6 present_tt fix 0
+tab6 rigid asis 1
+tab6 present asis 1
+tab6 rigid_tt asis 1
+tab6 present_tt asis 1
+tab6 rigid fix 1
+tab6 present fix 1
+tab6 rigid_tt fix 1
+tab6 present_tt fix 1
+tab6 rigid asis 2
+tab6 present asis 2
+tab6 rigid_tt asis 2
+tab6 present_tt asis 2
+tab6 rigid fix 2
+tab6 present fix 2
+tab6 rigid_tt fix 2
+tab6 present_tt fix 2
+paired rigid asis -1.50 218.22
+paired present asis -1.00 218.72
+paired present asis -1.50 218.22
+paired rigid asis -1.00 218.72

@@ -1,0 +1,44 @@
+12-03 02:18 [paired rigid asis -1.50 218.22] 0 min, exit 0 :   PRE 182228 t  218.2 fall in 0.90s g2 -0.40 sim falls 0/64 at [] 
+12-03 02:19 [paired present asis -1.50 218.22] 0 min, exit 1 : 
+12-03 02:19 [paired rigid asis -1.25 218.47] 0 min, exit 0 :   PRE 182228 t  218.5 fall in 0.66s g2 -0.40 sim falls 0/64 at [] 
+12-03 02:20 [paired present asis -1.25 218.47] 0 min, exit 0 :   PRE 182228 t  218.5 fall in 0.66s g2 -0.40 sim falls 6/64 at [1.42, 1.44, 1.6, 1.3, 1.36, 2.08] 
+12-03 02:20 [paired rigid asis -1.00 218.72] 0 min, exit 139 : 
+12-03 02:20 [paired present asis -1.00 218.72] 0 min, exit 0 :   PRE 182228 t  218.7 fall in 0.40s g2 -0.40 sim falls 36/64 at [2.0, 2.18, 1.46, 1.94, 1.36, 1.5, 1.78, 1.36, 2.08, 1.48, 2.06, 1.88, 1.66, 1.88, 1.84, 1.32, 2.08, 1.4, 1.76, 1.6, 1.34, 1.9, 2.4, 1.52, 1.48, 1.62, 1.36, 1.62, 2.08, 1.48, 1.94, 1.78, 1.54, 1.58, 1.6, 1.82] 
+12-03 02:21 [paired rigid fix -1.50 218.22] 0 min, exit 0 :   PRE 182228 t  218.2 fall in 0.90s g2 -0.40 sim falls 0/64 at [] 
+12-03 02:22 [paired present fix -1.50 218.22] 0 min, exit 0 :   PRE 182228 t  218.2 fall in 0.90s g2 -0.40 sim falls 6/64 at [1.8, 1.28, 1.76, 1.82, 1.8, 2.1] 
+12-03 02:22 [paired rigid fix -1.25 218.47] 0 min, exit 0 :   PRE 182228 t  218.5 fall in 0.66s g2 -0.40 sim falls 1/64 at [1.6] 
+12-03 02:23 [paired present fix -1.25 218.47] 0 min, exit 0 :   PRE 182228 t  218.5 fall in 0.66s g2 -0.40 sim falls 6/64 at [1.5, 1.48, 1.74, 1.32, 1.46, 2.18] 
+12-03 02:23 [paired rigid fix -1.00 218.72] 0 min, exit 0 :   PRE 182228 t  218.7 fall in 0.40s g2 -0.40 sim falls 0/64 at [] 
+12-03 02:24 [paired present fix -1.00 218.72] 0 min, exit 0 :   PRE 182228 t  218.7 fall in 0.40s g2 -0.40 sim falls 11/64 at [2.12, 2.38, 1.52, 2.08, 1.56, 1.94, 2.02, 2.34, 1.94, 1.46, 2.0] 
+12-03 02:28 [short rigid asis ] 3 min, exit 0 : [ss] 356 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY steady    starts 308 | real fell   0 | sim fall frac 0.000 | P err 1s 3.79 deg gz err 0.41 R err 3.08 SUMMARY pre-fall  starts  38 |
+12-03 02:31 [short present asis ] 3 min, exit 0 : [ss] 356 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY steady    starts 308 | real fell   0 | sim fall frac 0.017 | P err 1s 4.59 deg gz err 0.43 R err 4.41 SUMMARY pre-fall  starts  38 |
+12-03 02:35 [short rigid fix ] 3 min, exit 0 : [ss] 356 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY steady    starts 308 | real fell   0 | sim fall frac 0.000 | P err 1s 3.85 deg gz err 0.41 R err 2.88 SUMMARY pre-fall  starts  38 |
+12-03 02:38 [short present fix ] 3 min, exit 0 : [ss] 356 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY steady    starts 308 | real fell   0 | sim fall frac 0.007 | P err 1s 4.14 deg gz err 0.42 R err 3.84 SUMMARY pre-fall  starts  38 |
+12-03 02:39 [tab6 rigid asis 0] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.000 | P err 1s 8.61 deg gz err 0.98 R err 4.72 
+12-03 02:40 [tab6 present asis 0] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.150 | P err 1s 9.56 deg gz err 0.99 R err 4.91 
+12-03 02:40 [tab6 rigid_tt asis 0] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.013 | P err 1s 9.16 deg gz err 1.13 R err 4.96 
+12-03 02:41 [tab6 present_tt asis 0] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.167 | P err 1s 10.17 deg gz err 1.13 R err 5.03 
+12-03 02:42 [tab6 rigid fix 0] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.004 | P err 1s 8.19 deg gz err 0.98 R err 4.38 
+12-03 02:43 [tab6 present fix 0] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.125 | P err 1s 9.02 deg gz err 0.98 R err 4.46 
+12-03 02:43 [tab6 rigid_tt fix 0] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.008 | P err 1s 8.96 deg gz err 1.13 R err 4.53 
+12-03 02:44 [tab6 present_tt fix 0] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.171 | P err 1s 9.55 deg gz err 1.13 R err 4.56 
+12-03 02:45 [tab6 rigid asis 1] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.000 | P err 1s 8.74 deg gz err 0.98 R err 4.73 
+12-03 02:45 [tab6 present asis 1] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.113 | P err 1s 9.10 deg gz err 0.98 R err 4.73 
+12-03 02:46 [tab6 rigid_tt asis 1] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.004 | P err 1s 9.24 deg gz err 1.12 R err 4.84 
+12-03 02:47 [tab6 present_tt asis 1] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.221 | P err 1s 10.24 deg gz err 1.11 R err 4.91 
+12-03 02:47 [tab6 rigid fix 1] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.004 | P err 1s 8.11 deg gz err 0.98 R err 4.34 
+12-03 02:48 [tab6 present fix 1] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.121 | P err 1s 8.63 deg gz err 0.98 R err 4.33 
+12-03 02:49 [tab6 rigid_tt fix 1] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.017 | P err 1s 8.80 deg gz err 1.11 R err 4.40 
+12-03 02:50 [tab6 present_tt fix 1] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.208 | P err 1s 9.63 deg gz err 1.11 R err 4.45 
+12-03 02:50 [tab6 rigid asis 2] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.004 | P err 1s 8.60 deg gz err 0.98 R err 4.75 
+12-03 02:51 [tab6 present asis 2] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.104 | P err 1s 9.36 deg gz err 0.99 R err 4.71 
+12-03 02:52 [tab6 rigid_tt asis 2] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.004 | P err 1s 9.33 deg gz err 1.14 R err 4.86 
+12-03 02:52 [tab6 present_tt asis 2] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.167 | P err 1s 10.38 deg gz err 1.13 R err 4.80 
+12-03 02:53 [tab6 rigid fix 2] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.000 | P err 1s 8.28 deg gz err 0.98 R err 4.28 
+12-03 02:54 [tab6 present fix 2] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.125 | P err 1s 8.80 deg gz err 0.98 R err 4.25 
+12-03 02:54 [tab6 rigid_tt fix 2] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.017 | P err 1s 9.12 deg gz err 1.14 R err 4.46 
+12-03 02:55 [tab6 present_tt fix 2] 0 min, exit 0 : [ss] 30 starts from 7 segments, horizon 3.0 s, 8 envs each SUMMARY pre-fall  starts  30 | real fell  30 | sim fall frac 0.154 | P err 1s 9.93 deg gz err 1.13 R err 4.45 
+12-03 02:56 [paired rigid asis -1.50 218.22] 0 min, exit 0 :   PRE 182228 t  218.2 fall in 0.90s g2 -0.40 sim falls 0/64 at [] 
+12-03 02:56 [paired present asis -1.50 218.22] 0 min, exit 0 :   PRE 182228 t  218.2 fall in 0.90s g2 -0.40 sim falls 3/64 at [1.56, 1.86, 1.86] 
+12-03 02:57 [paired rigid asis -1.00 218.72] 0 min, exit 0 :   PRE 182228 t  218.7 fall in 0.40s g2 -0.40 sim falls 2/64 at [1.88, 2.02] 
+12-03 02:57 V6BDONE
