@@ -399,10 +399,6 @@ class ArtiH1VelocityEnvCfg_PLAY(ArtiH1VelocityEnvCfg):
 # q=0 line. Training / eval / real2sim for this line use Template-Arti-H1-Velocity-KB(-Play)-Direct-v0 and logs/rsi_kb.
 @configclass
 class ArtiH1VelocityKBEnvCfg(ArtiH1VelocityEnvCfg):
-    # the patched (5.1-import) USD keeps the links at Robot/<link>
-    imu_prim_path = "/World/envs/env_.*/Robot/pelvis"
-    imu_parent_path_template = "/World/envs/env_{env_id}/Robot/{body}"
-
     def __post_init__(self):
         super().__post_init__()
         from humanoid_sim.robots import ARTI_H1_KB_CFG

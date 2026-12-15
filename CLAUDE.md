@@ -74,7 +74,7 @@ from the work of 2026-11-17 to 11-24.
 | Controller checkout | `/opt/isaac/projects/humanoid_controller_olaf` (branch `arti-h1-olaf`, remote SeonilChoi/humanoid_controller) |
 | Controller config / ONNX | `config/robot/ARTI-H1/robot_olaf.yaml`, `agent_olaf_*.onnx`, `olaf_walk_keys.yaml` |
 | Robot PC | Jetson Orin `~/humanoid_controller_olaf`. The C++ build works only there; the dev PC lacks yaml-cpp and onnxruntime |
-| Real logs | `data/real_logs/arti_h1_olaf_run_<YYYYMMDD_HHMMSS>.csv`: all 12 Olaf robot runs (11-20 x7, 11-21 x4, 11-23 x1), taken from the controller history (removed there by commit 6af2da5). Hard floor: 11-21 095329 / 095641 / 100031, 11-23 132540; 11-21 095050 is carpet. Run the replay scripts from the repo root (their defaults are `data/real_logs/...`) |
+| Real logs | `data/real_logs/arti_h1_olaf_run_<YYYYMMDD_HHMMSS>.csv`: all 12 Olaf robot runs (11-20 x7, 11-21 x4, 11-23 x1), taken from the controller history (removed there by commit 6af2da5). Hard floor: 11-21 095329 / 095641 / 100031, 11-23 132540; 11-21 095050 is carpet. Joint angles are in the -45 / 90 / -45 deg zero since 12-15 (`data/real_logs/JOINT_ZERO.md`). Run the replay scripts from the repo root (their defaults are `data/real_logs/...`) |
 | Log columns | `t, phase, obs_0..79, q_des_*, action_*, pos_/vel_/tau_/temp_<joint>, imu_q*, imu_g*, imu_a*, olaf_walk, est_x..est_vz, g0..g2`. g0, g1, g2 = path vx, vy, yaw rate. obs_3..8 = rot6 of the estimated attitude relative to the path frame; heading relative to the path = atan2(obs_5, obs_3) |
 
 Checkpoints:
@@ -262,6 +262,10 @@ python scripts/skrl/train.py --task HumanoidSim-Olaf-Stand-v0 physics=isaacsim_p
 
 ## 10. Open issues and next steps (in priority order)
 
+00. **Regenerate the reference and switch banks for the 12-15 URDF** (-45 / 90 / -45 deg zero, new masses and frames).
+   `assets/reference/olaf_kb_reference.npz` and the `olaf_switch_bank_*.npz` files are still in the old zero: do not train
+   Olaf before they are rebuilt. PlaCo does not install on Windows; run on Linux: `reference/gen_walk_clips.py`,
+   `gen_stand_grid.py`, `sole_heights.py`, `build_reference.py`, then `scripts/eval_switch.py --bank`.
 0. **Robot test of walk_16** (`model_file` since 11-27): compare with walk_15 on the same route with `scripts/eval/stomp_compare.py` (knee stop per foot, roll 1-2 Hz, yaw 2-8 Hz). If the shake stays, model the real touchdown (floor stiffness / damping DR) so the sim reproduces it.
 1. **Compliance-off comparison:** walk_15 (done; robot 11-26: walks, but shakes / stomps, see walk_16) and stand stage 6 (done; better than stand_07 in sim stability and switching, now `stand_model_file`, robot test pending). Evaluate with
    section 4 against walk_10 / stand_07 rerun with the same code; the deciding test is the robot (stand tremor metrics,
@@ -272,4 +276,4 @@ python scripts/skrl/train.py --task HumanoidSim-Olaf-Stand-v0 physics=isaacsim_p
 4. The yaw transient over the first ~2 s of walking (walk_13 −18 deg, walk_10 −5 to −7 deg; always negative).
 5. walk_14 (compliance DR, b_g,z frozen): finish only if the GPU is free; lower priority than walk_15.
 6. Not modelled (no action planned): encoder zero errors (sim FK uses the true joint angles), the 125 Hz bus, the mass
-   properties of the new pelvis (`arti-h1-new-pelvis`), the Togepi exterior's mass.
+   properties of the new pelvis (`arti-h1-new-pelvis`).

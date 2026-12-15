@@ -78,21 +78,23 @@ def spawn_arti_h1_usd(prim_path, cfg, translation=None, orientation=None, **kwar
     return spawn_from_usd(prim_path, cfg, translation, orientation, **kwargs)
 
 
-# Standing pose (11-12, user): q = 0 on hip_pitch / knee / ankle_pitch = the -20/40/-20 deg URDF zero (was the
-# old crouched stance hip -39 / knee 78 / ankle -39 deg = q 0.33555 / -0.67109 / -0.33555). The right leg chain is the left one rotated
-# by pi about z in the URDF (right_hip_yaw rpy 0 0 pi), so both legs use the same joint signs.
+# Joint zero (12-15): the URDF zero of hip_pitch / knee / ankle_pitch is -45 / 90 / -45 deg (was -20 / 40 / -20). The
+# physical angle is rpy + axis * q (hip_pitch, knee axis -y, ankle_pitch +y), so the same pose is
+# q_new = q_old + (-0.43633, +0.87266, +0.43633); data/real_logs are converted the same way (data/real_logs/JOINT_ZERO.md).
+# Straight-leg pose: the old q = 0 (-20 / 40 / -20 deg). The right leg chain is the left one rotated by pi about z in the
+# URDF (right_hip_yaw rpy 0 0 pi), so both legs use the same joint signs.
 JOINT_INIT_POS = {
     "left_hip_yaw": 0.0,
     "left_hip_roll": -0.00001,
-    "left_hip_pitch": 0.0,
-    "left_knee": 0.0,
-    "left_ankle_pitch": 0.0,
+    "left_hip_pitch": -0.43633,
+    "left_knee": 0.87266,
+    "left_ankle_pitch": 0.43633,
     "left_ankle_roll": -0.00001,
     "right_hip_yaw": 0.0,
     "right_hip_roll": 0.00001,
-    "right_hip_pitch": 0.0,
-    "right_knee": 0.0,
-    "right_ankle_pitch": 0.0,
+    "right_hip_pitch": -0.43633,
+    "right_knee": 0.87266,
+    "right_ankle_pitch": 0.43633,
     "right_ankle_roll": 0.00001,
 }
 
@@ -161,9 +163,9 @@ ARTI_H1_CFG = ArticulationCfg(
     prim_path="{ENV_REGEX_NS}/Robot",
     spawn=sim_utils.UsdFileCfg(
         func=spawn_arti_h1_usd,
-        # 11-12: fresh Isaac Sim 6.2 URDF import of the new-pelvis -20/40/-20 arti_h1.urdf (scripts/tools/convert_urdf.py).
-        # The previous in-place patched asset is models/arti_h1/arti_h1/arti_h1.usd (same masses / limits / frames).
-        usd_path=f"{ISAACLAB_ASSETS_DIR}/models/arti_h1/arti_h1_new/arti_h1.usd/arti_h1/arti_h1.usda",
+        # 12-15: Isaac Lab URDF import (IsaacLab scripts/tools/convert_urdf.py, defaults) of the -45/90/-45 arti_h1.urdf;
+        # links at Robot/Geometry/<link>.
+        usd_path=f"{ISAACLAB_ASSETS_DIR}/models/arti_h1/arti_h1/arti_h1.usda",
         # Isaac Lab 3.x schema fragments: the PhysX values are the 2.x RigidBody/Collision/ArticulationRootPropertiesCfg
         # values unchanged; the Newton fragment only mirrors enabled_self_collisions=False.
         rigid_props=PhysxRigidBodyCfg(
@@ -193,7 +195,7 @@ ARTI_H1_CFG = ArticulationCfg(
     ),
     init_state=ArticulationCfg.InitialStateCfg(
         # Reference pelvis origin height with the soles on the ground (root z of every clip).
-        pos=(0.0, 0.0, -0.0020),  # q=0 (-20/40/-20) stance, new pelvis: soles 0.20 cm above the pelvis origin (FK)
+        pos=(0.0, 0.0, 0.03442),  # straight-leg stance: soles 3.442 cm below the pelvis origin (FK, 12-15 URDF)
         joint_pos=JOINT_INIT_POS,
     ),
     actuators={
@@ -211,23 +213,21 @@ ARTI_H1_CFG = ArticulationCfg(
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# Knee-bent (KB) line, kept separate from the straight-leg q=0 line above (11-13, user). Same new pelvis and the same
-# -20/40/-20 joint zero, but the old crouched stance (hip -39 / knee 78 / ankle -39 deg) and the in-place patched USD
-# that r21 (deployed on humanoid_controller arti-h1-new-pelvis) was trained on (links at Robot/<link>).
+# Knee-bent (KB) line (the Olaf policies), kept separate from the straight-leg line above (11-13, user): the crouched
+# stance hip -39 / knee 78 / ankle -39 deg (old zero: q 0.33555 / -0.67109 / -0.33555). Same USD as ARTI_H1_CFG.
 JOINT_INIT_POS_KB = {
     **JOINT_INIT_POS,
-    "left_hip_pitch": 0.33555,
-    "left_knee": -0.67109,
-    "left_ankle_pitch": -0.33555,
-    "right_hip_pitch": 0.33555,
-    "right_knee": -0.67109,
-    "right_ankle_pitch": -0.33554,
+    "left_hip_pitch": -0.10078,
+    "left_knee": 0.20157,
+    "left_ankle_pitch": 0.10078,
+    "right_hip_pitch": -0.10078,
+    "right_knee": 0.20157,
+    "right_ankle_pitch": 0.10079,
 }
 
 ARTI_H1_KB_CFG = ARTI_H1_CFG.replace(
-    spawn=ARTI_H1_CFG.spawn.replace(usd_path=f"{ISAACLAB_ASSETS_DIR}/models/arti_h1/arti_h1/arti_h1.usd"),
     init_state=ArticulationCfg.InitialStateCfg(
-        pos=(0.0, 0.0, -0.02642),  # crouched stance, new pelvis (r21)
+        pos=(0.0, 0.0, 0.01),  # crouched stance: soles 1.0 cm below the pelvis origin (FK, 12-15 URDF)
         joint_pos=JOINT_INIT_POS_KB,
     ),
 )

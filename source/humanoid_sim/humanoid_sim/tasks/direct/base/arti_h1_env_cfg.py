@@ -142,10 +142,11 @@ ARTI_H1_JOINT_VELOCITY_LIMIT = {
     "right_ankle_pitch": 5.0,
     "right_ankle_roll": 5.0,
 }
-# trunk_frame in arti_h1.urdf. The reference walk_com_height (0.29725) is this plus the 0.01 m pelvis origin height.
-ARTI_H1_TRUNK_OFFSET_FROM_PELVIS = (0.0, 0.0, 0.32367)  # new pelvis 11-12 (was 0.28725)
-# MTi-3 mount relative to the trunk. Mirrored in x compared to Koala (-0.04688, 0.0, 0.023).
-ARTI_H1_IMU_OFFSET_FROM_TRUNK = (0.04688, 0.0, 0.023)
+# trunk_frame in arti_h1.urdf. The reference walk_com_height (0.2996) is this plus the 0.01 m pelvis origin height of
+# the KB stance.
+ARTI_H1_TRUNK_OFFSET_FROM_PELVIS = (0.0, 0.0, 0.2896)  # 12-15 URDF (11-12: 0.32367)
+# MTi-3 mount relative to the trunk: imu_frame in arti_h1.urdf (pelvis 0.06559, 0, 0.3111), 12-15.
+ARTI_H1_IMU_OFFSET_FROM_TRUNK = (0.06559, 0.0, 0.0215)
 ARTI_H1_IMU_OFFSET_FROM_PELVIS = (
     ARTI_H1_TRUNK_OFFSET_FROM_PELVIS[0] + ARTI_H1_IMU_OFFSET_FROM_TRUNK[0],
     ARTI_H1_TRUNK_OFFSET_FROM_PELVIS[1] + ARTI_H1_IMU_OFFSET_FROM_TRUNK[1],
@@ -153,8 +154,8 @@ ARTI_H1_IMU_OFFSET_FROM_PELVIS = (
 )
 # left_foot_frame / right_foot_frame in arti_h1.urdf (sole centre). The right leg is the left chain rotated by
 # pi about z, so both offsets are identical in their own foot-link frames (and mirrored in x in the world).
-ARTI_H1_LEFT_FOOT_OFFSET_FROM_FOOT_LINK = (-0.026, 0.0, -0.051)
-ARTI_H1_RIGHT_FOOT_OFFSET_FROM_FOOT_LINK = (-0.026, 0.0, -0.051)
+ARTI_H1_LEFT_FOOT_OFFSET_FROM_FOOT_LINK = (-0.02587, 0.0, -0.05334)
+ARTI_H1_RIGHT_FOOT_OFFSET_FROM_FOOT_LINK = (-0.02587, 0.0, -0.05334)
 
 
 @configclass

@@ -26,8 +26,9 @@ setup(
         "humanoid_sim": [
             "assets/meshes/arti_h1/*.STL",
             "assets/models/arti_h1/*.urdf",
-            "assets/models/arti_h1/arti_h1/*.usd",
-            "assets/models/arti_h1/arti_h1/configuration/*.usd",
+            "assets/models/arti_h1/arti_h1/*.usda",
+            "assets/models/arti_h1/arti_h1/payloads/*",
+            "assets/models/arti_h1/arti_h1/payloads/Physics/*",
             "assets/reference/*.npz",
             "assets/thermal/*.json",
             "utils/motion_generator/config/*/*.json",

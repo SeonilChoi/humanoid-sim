@@ -15,7 +15,7 @@
  "startend_double_support_ratio": 2.0,
  "planned_timesteps": 64,
  "replan_timesteps": 10,
- "walk_com_height": 0.29725,
+ "walk_com_height": 0.2996,
  "walk_foot_height": 0.03,
  "walk_trunk_pitch": 0.0,
  "walk_foot_rise_ratio": 0.2,

@@ -27,9 +27,6 @@ for n in walk15 walk10; do
     > $O/gait_nopush_nocompl_$n.log 2>&1
   # 5. knee saturation
   python scripts/eval/walk_sat.py --checkpoint $c --headless > $O/sat_$n.log 2>&1
-  # 6. Togepi shell clearance (+3 cm)
-  NO_PUSH=1 python scripts/eval/exterior_clearance.py --checkpoint $c --num_envs 64 --steps 750 --headless \
-    --out $O/exterior_$n > $O/exterior_$n.log 2>&1
   echo DONE_$n
 done
 echo ALLDONE

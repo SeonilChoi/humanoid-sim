@@ -2,7 +2,7 @@
 
 The paper designs stylised walk cycles with a gait generation tool ([38], heel-toe motion) and maps the control input
 g = path velocity to a kinematic target f(p_PF, g, phi). We do the same with PlaCo (humanoid_sim.utils.motion_generator
-MotionEngine, KB stance: walk_com_height 0.29725 -> hip 0.336 / knee -0.671 / ankle -0.336 rad, pelvis z -0.0264),
+MotionEngine, KB stance: walk_com_height 0.2996 -> hip -0.101 / knee 0.202 / ankle 0.101 rad, pelvis z 0.010),
 plus a heel-toe roll that the plain PlaCo walk does not have:
   * late double support: the next swing foot peels off about its toe (heel-off, toes down to -toe_off),
   * swing: the foot pitch goes -toe_off -> +heel_strike while the pivot moves toe -> heel (continuous at both ends),

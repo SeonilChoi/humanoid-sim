@@ -19,7 +19,7 @@ import pinocchio as pin
 from humanoid_sim.utils.motion_generator import robot_folder  # noqa: E402
 
 URDF = os.path.join(robot_folder("arti_h1"), "arti_h1.urdf")
-SOLE_OFFSET = np.array([-0.026, 0.0, -0.051])  # ARTI_H1_*_FOOT_OFFSET_FROM_FOOT_LINK
+SOLE_OFFSET = np.array([-0.02587, 0.0, -0.05334])  # ARTI_H1_*_FOOT_OFFSET_FROM_FOOT_LINK
 HALF_LENGTH, HALF_WIDTH = 0.057, 0.045  # foot_sole_half_length / foot_sole_half_width
 CORNERS = np.array([SOLE_OFFSET + [sx * HALF_LENGTH, sy * HALF_WIDTH, 0.0] for sx in (-1, 1) for sy in (-1, 1)])
 
