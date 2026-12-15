@@ -15,6 +15,7 @@
 **/*.usdz
 # ...except the robot model the training spawns
 !source/humanoid_sim/humanoid_sim/assets/models/**/*.usd
+!source/humanoid_sim/humanoid_sim/assets/models/**/*.usda
 
 # Python
 .DS_Store
