@@ -262,10 +262,13 @@ python scripts/skrl/train.py --task HumanoidSim-Olaf-Stand-v0 physics=isaacsim_p
 
 ## 10. Open issues and next steps (in priority order)
 
-00. **Regenerate the reference and switch banks for the 12-15 URDF** (-45 / 90 / -45 deg zero, new masses and frames).
-   `assets/reference/olaf_kb_reference.npz` and the `olaf_switch_bank_*.npz` files are still in the old zero: do not train
-   Olaf before they are rebuilt. PlaCo does not install on Windows; run on Linux: `reference/gen_walk_clips.py`,
-   `gen_stand_grid.py`, `sole_heights.py`, `build_reference.py`, then `scripts/eval_switch.py --bank`.
+00. **Round walk_17 / stand stage 7 on the 12-15 model** (server, `bash scripts/server_olaf_round.sh`, tmux
+   `olaf_round`). The reference and walk_10 banks were rebuilt on the server (12-15, `1f1d0d3`), but the old policies
+   fall more on the new model (logs/eval/1215, no push: stage 6 18 -> 56, walk_16 180 -> 196). Switch training, one
+   policy after the other: walk_17 (from walk_16, stand starts 0.4 from the default pose) -> walk_17 banks touchdown +
+   immediate merged 7:3 (`scripts/merge_switch_banks.py`) -> stage 7 (from stage 6) -> switch eval incl. the e-stop
+   path. Next: stand -> walk start states from the stage 7 policy (with ~20 % non-zero stand commands) for a short walk
+   fine-tune.
 0. **Robot test of walk_16** (`model_file` since 11-27): compare with walk_15 on the same route with `scripts/eval/stomp_compare.py` (knee stop per foot, roll 1-2 Hz, yaw 2-8 Hz). If the shake stays, model the real touchdown (floor stiffness / damping DR) so the sim reproduces it.
 1. **Compliance-off comparison:** walk_15 (done; robot 11-26: walks, but shakes / stomps, see walk_16) and stand stage 6 (done; better than stand_07 in sim stability and switching, now `stand_model_file`, robot test pending). Evaluate with
    section 4 against walk_10 / stand_07 rerun with the same code; the deciding test is the robot (stand tremor metrics,
