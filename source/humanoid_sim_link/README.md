@@ -13,3 +13,14 @@ stop and joystick precedence), status out. No Isaac Lab import, so it runs and t
 uv venv && uv pip install -e ../../../humanoid-interfaces -e .[test] && uv run pytest
 humanoid-sim-robot --backend kinematic --listen tcp/127.0.0.1:7447
 ```
+
+Isaac Lab backend (`isaac_backend.py`, task `HumanoidSim-Olaf-Live-v0`): the walk and stand policies in one env,
+switched at runtime as the controller switches them (stand -> walk at once from walk_start_phase; walk -> stand at
+the next estimator touchdown, at most stand_switch_timeout later). Policies, low-pass and stand follow rate are read
+from the controller's robot config (read only). A fall is reported, then the robot respawns standing after 3 s.
+Install into the Isaac Lab venv and run on the main thread:
+
+```
+uv pip install --python <isaac venv python> -e ../../../humanoid-interfaces -e .
+humanoid-sim-robot --backend isaac --headless [--walk_onnx <onnx>] [--stand_onnx <onnx>]
+```

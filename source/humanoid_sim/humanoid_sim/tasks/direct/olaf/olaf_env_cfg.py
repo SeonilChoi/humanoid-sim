@@ -67,6 +67,9 @@ class ArtiH1OlafEnvCfg(ArtiH1VelocityKBEnvCfg):
 
     mode = "walk"  # "walk" | "stand"
     episode_length_s = 20.0
+    # sim robot (humanoid_sim_link, ArtiH1OlafLiveEnvCfg): both policies in one env, switched at runtime by
+    # ArtiH1OlafEnv.live_set_mode as the controller switches them; no command sampling, a fall is reported, not reset
+    live = False
 
     # --- runtime (Sec. VII-C): 50 Hz policy, first-order hold to the 600 Hz actuator rate, 37.5 Hz low-pass ---
     decimation = 12  # 600 Hz physics / 50 Hz policy
@@ -349,3 +352,24 @@ class ArtiH1OlafStandEnvCfg_PLAY(ArtiH1OlafStandEnvCfg):
         self.dr_widen_steps = (0, 0)
         self.actuator_delay_extra_curriculum_steps = (0, 0)
 
+
+
+@configclass
+class ArtiH1OlafLiveEnvCfg(ArtiH1OlafStandEnvCfg_PLAY):
+    """Sim robot behind I3 (humanoid_sim_link): starts standing like the robot, the walk / stand switch and the control
+    input g come from the link at runtime (live_set_mode, g / g_target). Final DR, no random pushes."""
+
+    live = True
+    # the walking torso vibration model, applied while the walk policy runs (the stand cfg zeroes it)
+    live_walk_torso_torque_noise_std = (1.5, 2.0, 1.0)  # = ArtiH1OlafEnvCfg.torso_torque_noise_std (walking)
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.scene.num_envs = 1
+        self.episode_length_s = 1.0e6
+        self.command_resample_time_s = (1.0e9, 1.0e9)
+        self.stand_nominal_fraction = 1.0  # spawn at the nominal pose (g = 0)
+        self.reset_walk_pose_fraction = 0.0
+        self.switch_bank_file = None
+        self.events.push_robot = None
+        self.joint_series_compliance_scale_range = (0.0, 0.0)  # deployed policies were trained without it

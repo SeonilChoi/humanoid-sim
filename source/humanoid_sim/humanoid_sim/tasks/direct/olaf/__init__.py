@@ -11,6 +11,7 @@ for _name, _cfg in (
     ("HumanoidSim-Olaf-Walk-Play-v0", "ArtiH1OlafWalkEnvCfg_PLAY"),
     ("HumanoidSim-Olaf-Stand-v0", "ArtiH1OlafStandEnvCfg"),
     ("HumanoidSim-Olaf-Stand-Play-v0", "ArtiH1OlafStandEnvCfg_PLAY"),
+    ("HumanoidSim-Olaf-Live-v0", "ArtiH1OlafLiveEnvCfg"),
 ):
     gym.register(
         id=_name,

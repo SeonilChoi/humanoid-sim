@@ -41,10 +41,12 @@ class RobotLinkServer:
         self._thread: Optional[threading.Thread] = None
         self._seq = 0
         self._hb = 0
+        self.late_ticks = 0  # control ticks that ended after their deadline
 
     # --- lifecycle ---------------------------------------------------------
 
-    def start(self) -> "RobotLinkServer":
+    def start(self, thread: bool = True) -> "RobotLinkServer":
+        """Open the link. thread=False: the caller runs the loop with serve() (Isaac Sim steps on the main thread)."""
         self.session = zenoh.open(zenoh_config(listen=self.listen))
         self._subs = [
             self.session.declare_subscriber(ros2.KEY_JOY_COMMAND, self._on_command),
@@ -53,8 +55,9 @@ class RobotLinkServer:
         self._pub_status = self.session.declare_publisher(ros2.KEY_ROBOT_STATUS)
         self._pub_switched = self.session.declare_publisher(ros2.KEY_POLICY_SWITCHED)
         self._pub_hb = self.session.declare_publisher(ros2.KEY_ROBOT_HEARTBEAT)
-        self._thread = threading.Thread(target=self._run, name="robot_link", daemon=True)
-        self._thread.start()
+        if thread:
+            self._thread = threading.Thread(target=self.serve, name="robot_link", daemon=True)
+            self._thread.start()
         return self
 
     def close(self) -> None:
@@ -94,7 +97,7 @@ class RobotLinkServer:
 
     # --- loop -----------------------------------------------------------------
 
-    def _run(self) -> None:
+    def serve(self) -> None:
         next_t = time.monotonic()
         while not self._stop.is_set():
             now = time.monotonic()
@@ -114,6 +117,11 @@ class RobotLinkServer:
                 self._hb += 1
                 self._pub_hb.put(ros2.heartbeat("sim_robot", self._hb).serialize())
             next_t += self.dt
+            late = time.monotonic() - next_t
+            if late > 0.0:
+                self.late_ticks += 1
+                if late > 5 * self.dt:  # the backend runs slower than real time: do not burst to catch up
+                    next_t = time.monotonic()
             time.sleep(max(0.0, next_t - time.monotonic()))
 
     def _status(self) -> ros2.RobotStatus:

@@ -126,6 +126,8 @@ class ArtiH1OlafEnv(ArtiH1VelocityEnv):
         self.ref_quat_prev = self.ref_quat.clone()
 
         # thermal model (eq. 6), per joint type
+        self.live_fallen = torch.zeros(n, dtype=torch.bool, device=dev)
+        self.live_hook = None  # cfg.live: called in _get_observations after the estimate (humanoid_sim_link)
         self.th_alpha = torch.tensor([cfg.thermal_alpha[t] for t in jtype], device=dev)[None]
         self.th_beta = torch.tensor([cfg.thermal_beta[t] for t in jtype], device=dev)[None]
         lo, hi = cfg.thermal_clip
@@ -311,6 +313,12 @@ class ArtiH1OlafEnv(ArtiH1VelocityEnv):
     def _sample_commands(self, env_ids: torch.Tensor):
         k = len(env_ids)
         if k == 0 or not hasattr(self, "g"):
+            return
+        if self.cfg.live:  # the link sets g / g_target; a (re)spawn starts at the nominal pose
+            self.g[env_ids] = 0.0
+            self.g_target[env_ids] = 0.0
+            self.commands[env_ids] = 0.0
+            self.command_timer[env_ids] = 1.0e9
             return
         dev, cfg = self.device, self.cfg
         if self.walk:
@@ -637,6 +645,8 @@ class ArtiH1OlafEnv(ArtiH1VelocityEnv):
         ang_b = quat_apply_inverse(quat, ang_w)
         if cfg.actor_state_estimator:
             R = self._estimate(matrix_from_quat(quat_imu), quat_apply_inverse(quat_imu, ang_vel_w_imu))
+            if self.cfg.live and self.live_hook is not None:
+                self.live_hook()  # sim robot: the controller decides a policy switch here, after its estimate
             e_psi = self.est_path[:, 2]
             act_p = torch.cat((_rot2(-e_psi, self.est_pos[:, :2] - self.est_path[:, :2]), self.est_pos[:, 2:3]), -1)
             c, s_ = torch.cos(e_psi), torch.sin(e_psi)
@@ -672,6 +682,44 @@ class ArtiH1OlafEnv(ArtiH1VelocityEnv):
             P((self.temp - 50.0) / 30.0), P(self.temp_rate * 10.0), height * 10.0, self.feet_contact.float(),
             P(self.ref_q - d.joint_pos.torch), self.ref_contact, pos_err, rot_err, bias, coul), dim=-1)
         return {"policy": policy, "critic": critic}
+
+    # ------------------------------------------------------------------ sim robot (cfg.live)
+    def _get_dones(self) -> tuple[torch.Tensor, torch.Tensor]:
+        died, time_out = super()._get_dones()
+        if not self.cfg.live:
+            return died, time_out
+        self.live_fallen |= died  # reported by the link; the robot stays down until the link respawns it
+        return torch.zeros_like(died), torch.zeros_like(time_out)
+
+    def live_set_mode(self, walk: bool, lowpass_hz: float):
+        """Policy switch at runtime, as the controller does it (ArtiH1::olaf_reset_path, olaf_switch_reset): path frame
+        at the torso, walking clock at walk_start_phase, a(t) / a(t-1) = the measured pose as an action, servo chain at
+        the measured pose, the per-mode low-pass. Only for the sim robot (cfg.live); training never calls it."""
+        n, dev, cfg = self.num_envs, self.device, self.cfg
+        self.walk = walk
+        gdim = 3 if walk else 4
+        self.g = torch.zeros(n, gdim, device=dev)
+        self.g_target = torch.zeros(n, gdim, device=dev)
+        self.commands[:] = 0.0
+        if walk:
+            self.phase[:] = cfg.walk_start_phase
+        pos, quat, _, _ = self._torso()
+        self.path[:, :2] = pos[:, :2]
+        self.path[:, 2] = _yaw_of(quat)
+        self.est_path[:, :2] = self.est_pos[:, :2]
+        self.est_path[:, 2] = self.est_root_yaw
+        q = self.robot.data.joint_pos.torch
+        q_enc = q + self.joint_obs_offset if hasattr(self, "joint_obs_offset") else q.clone()
+        for b in (self.q_target, self.q_des, self.q_des_prev, self.q_filt):
+            b[:] = q_enc
+        dq = q_enc - self.default_q
+        a = torch.clamp(dq / torch.where(dq >= 0.0, self.action_positive_scale, self.action_negative_scale), -1.0, 1.0)
+        self.actions[:], self.previous_actions[:], self.previous_actions2[:] = a, a, a
+        self.lp_alpha = 1.0 - math.exp(-2.0 * math.pi * lowpass_hz * float(cfg.sim.dt)) if lowpass_hz > 0 else 1.0
+        std = cfg.live_walk_torso_torque_noise_std if walk else (0.0, 0.0, 0.0)
+        self.tt_std = torch.tensor(std, device=dev, dtype=torch.float32)
+        self._compute_reference()
+        self.ref_q_prev[:], self.ref_pos_prev[:], self.ref_quat_prev[:] = self.ref_q, self.ref_pos, self.ref_quat
 
     # ------------------------------------------------------------------ reset
     def _apply_torso_torque_noise(self):
