@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass
+from typing import Optional
 
 import numpy as np
 
@@ -53,7 +54,8 @@ class RobotPolicyConfig:
 
 
 class IsaacBackend:
-    def __init__(self, robot: RobotPolicyConfig, seed: int = 0, respawn_s: float = 3.0, pose_tol: float = 1e-3):
+    def __init__(self, robot: RobotPolicyConfig, seed: int = 0, respawn_s: float = 3.0, pose_tol: float = 1e-3,
+                 device: Optional[str] = None):
         import gymnasium as gym
         import onnxruntime as ort
         import torch
@@ -65,6 +67,8 @@ class IsaacBackend:
         self.robot, self.respawn_s, self.pose_tol = robot, respawn_s, pose_tol
         cfg = resolve_task_config("HumanoidSim-Olaf-Live-v0", None, overrides=["physics=isaacsim_physx"])[0]
         cfg.seed = seed
+        if device:  # one robot: CPU physics can beat the GPU pipeline's per-step overhead
+            cfg.sim.device = device
         self.env = gym.make("HumanoidSim-Olaf-Live-v0", cfg=cfg)
         self.u = self.env.unwrapped
         self.pi = {WALK: ort.InferenceSession(robot.walk_onnx), STAND: ort.InferenceSession(robot.stand_onnx)}

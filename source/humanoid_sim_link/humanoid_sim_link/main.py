@@ -1,7 +1,7 @@
 """Run the simulated robot behind I3.
 
     humanoid-sim-robot --backend kinematic                     # no physics, for gateway tests
-    humanoid-sim-robot --backend isaac --headless              # Isaac Lab, the robot's walk / stand policies
+    humanoid-sim-robot --backend isaac --device cpu            # Isaac Lab (headless by default), walk / stand policies
 
 The isaac backend reads the policies, low-pass and stand follow rate from the controller's robot config
 (--robot_config, default humanoid-controller/config/robot/ARTI-H1/robot_olaf.yaml next to this repo).
@@ -45,7 +45,7 @@ def main() -> None:
         robot = RobotPolicyConfig.from_robot_yaml(args.robot_config, args.walk_onnx, args.stand_onnx)
         print(f"sim robot policies: walk {os.path.basename(robot.walk_onnx)}, stand {os.path.basename(robot.stand_onnx)}",
               flush=True)
-        backend = IsaacBackend(robot, seed=args.seed)
+        backend = IsaacBackend(robot, seed=args.seed, device=args.device)
     else:
         from .backend import KinematicBackend
 

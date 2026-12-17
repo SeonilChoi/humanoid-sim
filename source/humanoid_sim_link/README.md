@@ -22,5 +22,8 @@ Install into the Isaac Lab venv and run on the main thread:
 
 ```
 uv pip install --python <isaac venv python> -e ../../../humanoid-interfaces -e .
-humanoid-sim-robot --backend isaac --headless [--walk_onnx <onnx>] [--stand_onnx <onnx>]
+humanoid-sim-robot --backend isaac --device cpu [--walk_onnx <onnx>] [--stand_onnx <onnx>]
 ```
+
+Headless is the default (Isaac Lab 3.x has no `--headless`). Use `--device cpu` for the one robot: on an RTX 5070 Ti
+the GPU pipeline gave 7 control steps/s, CPU physics 35 (target 50), so the sim still runs at about 70 % of real time.
