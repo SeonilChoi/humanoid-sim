@@ -87,6 +87,9 @@ class ArtiH1OlafEnv(ArtiH1VelocityEnv):
         self.stand_q = torch.tensor(ref["stand_q"], device=dev, dtype=torch.float32)[..., perm]
         self.stand_root_pos = torch.tensor(ref["stand_root_pos"], device=dev, dtype=torch.float32)
         self.stand_root_quat = torch.tensor(ref["stand_root_quat"], device=dev, dtype=torch.float32)
+        # one gather for the 16 corners of the multilinear interpolation: joints | root pos | root quat
+        self._stand_table = torch.cat((self.stand_q, self.stand_root_pos, self.stand_root_quat), dim=-1)
+        self._stand_corners = torch.tensor([[(c >> k) & 1 for k in range(4)] for c in range(16)], device=dev)
         srng = torch.tensor(cfg.stand_command_range, device=dev, dtype=torch.float32)
         self.stand_lo, self.stand_hi = srng[:, 0], srng[:, 1]
         self.stand_rate = torch.tensor(cfg.stand_command_rate, device=dev, dtype=torch.float32)
@@ -256,19 +259,12 @@ class ArtiH1OlafEnv(ArtiH1VelocityEnv):
             f = ((x - ax[i0]) / (ax[i0 + 1] - ax[i0])).clamp(0.0, 1.0)
             i0s.append(i0)
             fs.append(f)
-        q = torch.zeros(g.shape[0], 12, device=self.device)
-        p = torch.zeros(g.shape[0], 3, device=self.device)
-        r = torch.zeros(g.shape[0], 4, device=self.device)
-        for corner in range(16):
-            bits = [(corner >> k) & 1 for k in range(4)]
-            w = torch.ones(g.shape[0], device=self.device)
-            ii = []
-            for k in range(4):
-                w = w * (fs[k] if bits[k] else 1.0 - fs[k])
-                ii.append(i0s[k] + bits[k])
-            q += w[:, None] * self.stand_q[ii[0], ii[1], ii[2], ii[3]]
-            p += w[:, None] * self.stand_root_pos[ii[0], ii[1], ii[2], ii[3]]
-            r += w[:, None] * self.stand_root_quat[ii[0], ii[1], ii[2], ii[3]]
+        bits = self._stand_corners  # (16, 4)
+        i0, f = torch.stack(i0s, -1)[:, None, :], torch.stack(fs, -1)[:, None, :]  # (n, 1, 4)
+        ii = i0 + bits  # (n, 16, 4)
+        w = torch.where(bits.bool(), f, 1.0 - f).prod(-1)  # (n, 16)
+        x = (w[..., None] * self._stand_table[ii[..., 0], ii[..., 1], ii[..., 2], ii[..., 3]]).sum(1)
+        q, p, r = x[:, :12], x[:, 12:15], x[:, 15:19]
         return q, p, r / r.norm(dim=-1, keepdim=True)
 
     @staticmethod
@@ -422,14 +418,22 @@ class ArtiH1OlafEnv(ArtiH1VelocityEnv):
             target = q + (tau_c + kd * qd) / kp
         self.robot.actuators.target_command.set_position_index(value=target)
         self._apply_balance_support()
-        self._apply_yaw_torque_bias()
-        self._apply_torso_torque_noise()
+        if self.cfg.live and self.cfg.live_lean:
+            self._apply_live_torques()
+        else:
+            self._apply_yaw_torque_bias()
+            self._apply_torso_torque_noise()
         # PD torque the motor produces this physics step (implicit actuator: same law, clamped at the effort limit)
         d = self.robot.data
         tau = d.joint_stiffness.torch * (target - d.joint_pos.torch) - d.joint_damping.torch * d.joint_vel.torch
         tau = torch.maximum(torch.minimum(tau, self.effort), -self.effort)
         self.tau_last = tau
         self.tau_sq_acc += tau * tau
+        if self.cfg.live and self.cfg.live_lean:  # the sim robot computes no reward: skip the impact sum
+            if self.substeps == self.cfg.decimation - self.accel_avg_steps:
+                self.imu_vel_prev.copy_(self._imu_point_velocity())
+            self.substeps += 1
+            return
         # impact reduction: change of the foot vertical velocity since the previous physics step, saturated
         vz = self._foot_velocities()[..., 2] * self.cfg.impact_velocity_scale
         dv2 = torch.square(vz - self.foot_vz_prev) * (~self.impact_skip)[:, None]
@@ -562,6 +566,8 @@ class ArtiH1OlafEnv(ArtiH1VelocityEnv):
         contact = (height < cfg.foot_contact_height).float()
         self._feet_height_obs.copy_(height)
         self.feet_contact.copy_(contact > 0.5)
+        if cfg.live and cfg.live_lean:  # sim robot: keep the state the observations read (thermal, reference, contact)
+            return torch.zeros(self.num_envs, device=self.device)
 
         lo, hi = cfg.thermal_clip
         tc = self.temp.clamp(lo, hi)
@@ -671,6 +677,8 @@ class ArtiH1OlafEnv(ArtiH1VelocityEnv):
             nz(act_p, cfg.noise_root_pos), nz(act_rot, cfg.noise_root_rot), nz(act_v, cfg.noise_lin_vel), gyro_b,
             P(nz(joint_pos - self.default_q, cfg.noise_joint_pos)), P(nz(joint_vel, cfg.noise_joint_vel)), P(a1), P(a2),
             P(self._temp_obs(temp_seen)), *tail), dim=-1)
+        if cfg.live and cfg.live_lean:  # the sim robot runs only the actor: no privileged critic state
+            return {"policy": policy, "critic": policy}
         height = self._feet_height_obs
         rot_err = quat_box_minus(quat, self.ref_quat)
         pos_err = pos - self.ref_pos
@@ -722,15 +730,34 @@ class ArtiH1OlafEnv(ArtiH1VelocityEnv):
         self.ref_q_prev[:], self.ref_pos_prev[:], self.ref_quat_prev[:] = self.ref_q, self.ref_pos, self.ref_quat
 
     # ------------------------------------------------------------------ reset
-    def _apply_torso_torque_noise(self):
+    def _torso_noise_torque(self) -> torch.Tensor | None:
+        """Advance the band-limited torso torque noise one physics step; the torque in the pelvis frame (n, 1, 3)."""
         if not bool((self.tt_std > 0).any()):
-            return
+            return None
         w = torch.randn_like(self.tt_lo)
         self.tt_lo += self.tt_a_lo * (w - self.tt_lo)
         self.tt_hi += self.tt_a_hi * (w - self.tt_hi)
-        torque = ((self.tt_hi - self.tt_lo) * (self.tt_norm * self.tt_std) * self.tt_scale)[:, None, :]
+        return ((self.tt_hi - self.tt_lo) * (self.tt_norm * self.tt_std) * self.tt_scale)[:, None, :]
+
+    def _apply_torso_torque_noise(self):
+        torque = self._torso_noise_torque()
+        if torque is None:
+            return
         self.robot.instantaneous_wrench_composer.add_forces_and_torques_index(
             forces=torch.zeros_like(torque), torques=torque, body_ids=self._support_body_ids, is_global=False)
+
+    def _apply_live_torques(self):
+        """Sim robot: the yaw bias and the torso noise as one world-frame pelvis torque (one write, and an all-world
+        wrench skips the body-frame composition). The same torques as the two training calls."""
+        torque = torch.zeros(self.num_envs, 1, 3, device=self.device)
+        if hasattr(self, "yaw_torque_bias"):
+            torque[:, 0, 2] = self.yaw_torque_bias
+        noise = self._torso_noise_torque()
+        if noise is not None:
+            q = self.robot.data.body_link_quat_w.torch[:, self.ref_body_index]
+            torque = torque + quat_apply(q, noise[:, 0])[:, None, :]
+        self.robot.instantaneous_wrench_composer.add_forces_and_torques_index(
+            torques=torque, body_ids=self._support_body_ids, is_global=True)
 
     def _reset_idx(self, env_ids: Sequence[int] | None):
         if env_ids is None:

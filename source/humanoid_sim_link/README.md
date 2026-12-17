@@ -26,4 +26,6 @@ humanoid-sim-robot --backend isaac --device cpu [--walk_onnx <onnx>] [--stand_on
 ```
 
 Headless is the default (Isaac Lab 3.x has no `--headless`). Use `--device cpu` for the one robot: on an RTX 5070 Ti
-the GPU pipeline gave 7 control steps/s, CPU physics 35 (target 50), so the sim still runs at about 70 % of real time.
+the GPU pipeline gave 7 control steps/s, CPU physics about 50 (49.6 status messages/s over 60 s with the gateway
+driving it), i.e. real time. The Live task sets `live_lean`: it skips what only training reads (reward terms, impact
+sum, critic state) and writes the pelvis torques as one world-frame wrench; the actor observation is unchanged.

@@ -70,6 +70,7 @@ class ArtiH1OlafEnvCfg(ArtiH1VelocityKBEnvCfg):
     # sim robot (humanoid_sim_link, ArtiH1OlafLiveEnvCfg): both policies in one env, switched at runtime by
     # ArtiH1OlafEnv.live_set_mode as the controller switches them; no command sampling, a fall is reported, not reset
     live = False
+    live_lean = False  # with live: skip the reward terms, impact sum and critic state (training-only)
 
     # --- runtime (Sec. VII-C): 50 Hz policy, first-order hold to the 600 Hz actuator rate, 37.5 Hz low-pass ---
     decimation = 12  # 600 Hz physics / 50 Hz policy
@@ -365,6 +366,7 @@ class ArtiH1OlafLiveEnvCfg(ArtiH1OlafStandEnvCfg_PLAY):
     live = True
     # the walking torso vibration model, applied while the walk policy runs (the stand cfg zeroes it)
     live_walk_torso_torque_noise_std = (1.5, 2.0, 1.0)  # = ArtiH1OlafEnvCfg.torso_torque_noise_std (walking)
+    live_lean = True  # the actor observation is unchanged
 
     def __post_init__(self):
         super().__post_init__()
