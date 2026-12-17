@@ -1,4 +1,4 @@
-"""Walk Play gait diagnostics: contact match, swing apex, velocity tracking, tilt, |w|, falls. Env: NO_PUSH, STOCH, TRAIN_DR, NO_DR, LPF_HZ."""
+"""Walk Play gait diagnostics: contact match, swing apex, velocity tracking, tilt, |w|, falls. Env: NO_PUSH, STOCH, TRAIN_DR, NO_DR, LPF_HZ, STAND_BANK, STAND_START."""
 import argparse
 from isaaclab.app import AppLauncher
 ap = argparse.ArgumentParser()
@@ -40,6 +40,10 @@ if os.environ.get("NO_DR"):
 if os.environ.get("TRAIN_DR"):
     cfg.dr_widen_steps = (24_000, 1_200_000); cfg.actuator_delay_extra_curriculum_steps = (24_000, 1_200_000); cfg.curriculum_step_offset = int(os.environ["TRAIN_DR"])
 if os.environ.get("LPF_HZ"): cfg.action_lowpass_hz = float(os.environ["LPF_HZ"])
+if os.environ.get("STAND_BANK"):  # every env starts walking from a stand -> walk switch state (scripts/stand_walk_bank.py)
+    cfg.switch_bank_file = os.environ["STAND_BANK"]; cfg.reset_stand_pose_fraction = 1.0
+if os.environ.get("STAND_START"):  # every env starts walking from the default stance at rest
+    cfg.reset_stand_pose_fraction = 1.0
 env = gym.make(args.task, cfg=cfg); u = env.unwrapped; dev = u.device
 c = torch.load(args.checkpoint, map_location=dev, weights_only=False)
 P, pre = c["policy"], c["observation_preprocessor"]

@@ -228,6 +228,9 @@ class ArtiH1OlafEnvCfg(ArtiH1VelocityKBEnvCfg):
     # episodes of reset_walk_pose_fraction start from a random row (root pose / velocity, joints at the touchdown the
     # controller switches on) instead of a walking reference state; g = 0 and the action history = the pose, like
     # ArtiH1::olaf_switch_reset. A file name without a directory is looked up in assets/reference.
+    # Walking task: stand -> walk switch states of the standing policy (scripts/stand_walk_bank.py) for the
+    # reset_stand_pose_fraction episodes instead of the default stance at rest; the walking clock starts at
+    # walk_start_phase and the action history is the pose, like the controller's switch.
     switch_bank_file: str | None = None
 
     # --- terminations (Sec. V-C): torso / upper body on the ground -> inherited trunk-height + tilt check ---

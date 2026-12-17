@@ -91,7 +91,7 @@ class ArtiH1OlafEnv(ArtiH1VelocityEnv):
         self.stand_lo, self.stand_hi = srng[:, 0], srng[:, 1]
         self.stand_rate = torch.tensor(cfg.stand_command_rate, device=dev, dtype=torch.float32)
         self.switch_bank = None
-        if not self.walk and cfg.switch_bank_file:
+        if cfg.switch_bank_file:
             f = cfg.switch_bank_file
             if not os.path.dirname(f):
                 f = os.path.join(os.path.dirname(cfg.reference_file), f)
@@ -104,7 +104,7 @@ class ArtiH1OlafEnv(ArtiH1VelocityEnv):
                 "pose": pose, "vel": torch.tensor(b["vel"], device=dev, dtype=torch.float32),
                 "q": torch.tensor(b["q"], device=dev, dtype=torch.float32)[:, jp],
                 "qd": torch.tensor(b["qd"], device=dev, dtype=torch.float32)[:, jp]}
-            print(f"[olaf] switch bank {f}: {len(pose)} walk -> stand states")
+            print(f"[olaf] switch bank {f}: {len(pose)} {'stand -> walk' if self.walk else 'walk -> stand'} states")
 
         # ---------------- state ----------------
         gdim = 3 if self.walk else 4
@@ -779,7 +779,7 @@ class ArtiH1OlafEnv(ArtiH1VelocityEnv):
             if self.switch_bank is not None:
                 self.g[env_ids[switch]] = 0.0  # the controller switches with the STAND input at 0, g_target ramps in
         bank_rows = None
-        if not self.walk and self.switch_bank is not None and switch.any():
+        if self.switch_bank is not None and switch.any():
             bank_rows = torch.randint(0, len(self.switch_bank["pose"]), (int(switch.sum()),), device=dev)
             # controller olaf_reset_path: path frame at the torso (origin + bank xy 0, the bank torso heading)
             self.path[env_ids[switch], 2] = _yaw_of(self.switch_bank["pose"][bank_rows, 3:7])
@@ -792,7 +792,15 @@ class ArtiH1OlafEnv(ArtiH1VelocityEnv):
             qd = self.ref_qd[env_ids].clone()
             if switch.any():
                 s_ids = env_ids[switch]
-                if self.walk:
+                if self.walk and bank_rows is not None:
+                    # the standing policy's own state at the stand -> walk switch (scripts/stand_walk_bank.py)
+                    B = self.switch_bank
+                    bp = B["pose"][bank_rows].clone()
+                    bp[:, :3] += self.scene.env_origins[s_ids]
+                    pose[switch] = bp
+                    vel[switch] = B["vel"][bank_rows]
+                    q[switch], qd[switch] = B["q"][bank_rows], B["qd"][bank_rows]
+                elif self.walk:
                     # standing stance (default pose, the base reset's root pose), at rest
                     root = d.default_root_pose.torch[s_ids].clone()
                     root[:, :2] = self.scene.env_origins[s_ids, :2]
