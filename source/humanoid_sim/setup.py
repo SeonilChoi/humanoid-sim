@@ -24,11 +24,12 @@ setup(
     include_package_data=True,
     package_data={
         "humanoid_sim": [
-            "assets/meshes/arti_h1/*.STL",
-            "assets/models/arti_h1/*.urdf",
-            "assets/models/arti_h1/arti_h1/*.usda",
-            "assets/models/arti_h1/arti_h1/payloads/*",
-            "assets/models/arti_h1/arti_h1/payloads/Physics/*",
+            # Robot assets live on the generation branches (arti-h1, arti-h2, arti-h3).
+            "assets/meshes/*/*.STL",
+            "assets/models/*/*.urdf",
+            "assets/models/*/*/*.usda",
+            "assets/models/*/*/payloads/*",
+            "assets/models/*/*/payloads/Physics/*",
             "assets/reference/*.npz",
             "assets/thermal/*.json",
             "utils/motion_generator/config/*/*.json",

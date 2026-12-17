@@ -1,3 +1,0 @@
-walk_17 logs/skrl/olaf_walk/2026-12-15_08-47-04_ppo_torch/checkpoints/agent_480000.pt
-bank olaf_switch_bank_walk17_mix.npz (touchdown 0.7 + immediate 0.3)
-stand_s7 logs/skrl/olaf_stand/2026-12-16_03-31-39_ppo_torch/checkpoints/agent_480000.pt

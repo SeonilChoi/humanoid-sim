@@ -8,8 +8,8 @@ dependencies = ["humanoid-interfaces", "eclipse-zenoh>=1.0", "pycdr2>=1.0"]
 [project.optional-dependencies]
 test = ["pytest>=8"]
 
-[project.scripts]
-humanoid-sim-robot = "humanoid_sim_link.main:main"
+# The humanoid-sim-robot entry point (main.py, isaac_backend.py) is robot specific and
+# lives on the generation branches.
 
 [build-system]
 requires = ["hatchling"]

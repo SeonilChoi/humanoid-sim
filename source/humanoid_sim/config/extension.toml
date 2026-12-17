@@ -7,10 +7,10 @@ version = "0.1.0"
 category = "isaaclab"
 readme  = "README.md"
 
-title = "Humanoid Sim (ARTI-H1 Olaf)"
+title = "Humanoid Sim"
 author = "Isaac Lab Project Developers"
 maintainer = "Isaac Lab Project Developers"
-description="ARTI-H1 knee-bent robot trained the Olaf way (arXiv 2512.16705), with PlaCo motion generation in utils"
+description="Shared sim code. Robot models, tasks and policies are on the generation branches (arti-h1, arti-h2, arti-h3)"
 repository = "https://github.com/isaac-sim/IsaacLab.git"
 keywords = ["extension", "template", "isaaclab"]
 
