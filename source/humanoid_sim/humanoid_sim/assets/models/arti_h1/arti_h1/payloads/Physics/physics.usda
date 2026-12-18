@@ -19,12 +19,12 @@ over "arti_h1"
             prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsArticulationRootAPI", "NewtonArticulationRootAPI", "PhysicsMassAPI", "NewtonMassAPI"]
         )
         {
-            double[] newton:inertia = [0.03769764836, 0.04280923586, 0.04639436765, -0.00204253916, -0.00059510033, 0.00000469836]
+            double[] newton:inertia = [0.04142925512, 0.04748974919, 0.05332955995, -0.00186911146, -0.00054095631, 0.0002245308]
             bool newton:selfCollisionEnabled = 0
-            point3f physics:centerOfMass = (-0.00193, 0, 0.34756)
-            float3 physics:diagonalInertia = (0.03694851, 0.043511324, 0.046441417)
-            float physics:mass = 6.58324
-            quatf physics:principalAxes = (0.98513514, -0.028897107, -0.034919567, 0.16569355)
+            point3f physics:centerOfMass = (0.00061, 0.00117, 0.34394)
+            float3 physics:diagonalInertia = (0.040882204, 0.047995187, 0.053371172)
+            float physics:mass = 6.10092
+            quatf physics:principalAxes = (0.9899472, -0.031009099, -0.022909401, 0.13608123)
 
             over "trunk" (
                 prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
@@ -91,11 +91,11 @@ over "arti_h1"
                                     prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
                                 )
                                 {
-                                    double[] newton:inertia = [0.00011671814, 0.00024403235, 0.000283913, -6.752e-7, -0.00001979925, 1.843e-8]
-                                    point3f physics:centerOfMass = (-0.02608, -0.00012, -0.03835)
-                                    float3 physics:diagonalInertia = (0.00011440205, 0.00024403557, 0.00028622587)
-                                    float physics:mass = 0.19743
-                                    quatf physics:principalAxes = (0.99830633, -0.0012931589, -0.058107357, 0.0025075679)
+                                    double[] newton:inertia = [0.00012505445, 0.00025719788, 0.00030262171, -6.7529e-7, -0.00001979152, 3.337e-8]
+                                    point3f physics:centerOfMass = (-0.02608, -0.00011, -0.03899)
+                                    float3 physics:diagonalInertia = (0.00012287193, 0.00025720097, 0.00030480116)
+                                    float physics:mass = 0.20959
+                                    quatf physics:principalAxes = (0.99849325, -0.0012592472, -0.05480676, 0.0024195304)
 
                                     over "left_foot_2" (
                                         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
@@ -212,11 +212,11 @@ over "arti_h1"
                                     prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
                                 )
                                 {
-                                    double[] newton:inertia = [0.00011671814, 0.00024403235, 0.000283913, -6.752e-7, -0.00001979925, 1.843e-8]
-                                    point3f physics:centerOfMass = (-0.02608, -0.00012, -0.03835)
-                                    float3 physics:diagonalInertia = (0.00011440205, 0.00024403557, 0.00028622587)
-                                    float physics:mass = 0.19743
-                                    quatf physics:principalAxes = (0.99830633, -0.0012931589, -0.058107357, 0.0025075679)
+                                    double[] newton:inertia = [0.00012505445, 0.00025719788, 0.00030262171, -6.7529e-7, -0.00001979152, 3.337e-8]
+                                    point3f physics:centerOfMass = (-0.02608, -0.00011, -0.03899)
+                                    float3 physics:diagonalInertia = (0.00012287193, 0.00025720097, 0.00030480116)
+                                    float physics:mass = 0.20959
+                                    quatf physics:principalAxes = (0.99849325, -0.0012592472, -0.05480676, 0.0024195304)
 
                                     over "right_foot_2" (
                                         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
