@@ -130,7 +130,7 @@ python scripts/skrl/play.py --task HumanoidSim-Olaf-Walk-Play-v0 --checkpoint <r
     --num_envs 4 --video --video_length 600 physics=isaacsim_physx
 ```
 
-## Deployment (humanoid_controller branch `arti-h1-olaf`)
+## Deployment (humanoid_controller branch `arti-h1`)
 
 `robot_olaf.yaml` (`policy.observation: olaf`) runs both policies. The robot starts standing; on the pad, cross
 switches to walking and circle to standing.

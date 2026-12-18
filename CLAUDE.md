@@ -2,7 +2,7 @@
 
 The ARTI-H1 robot is trained with the imitation RL of the Olaf paper (arXiv 2512.16705), with **separate
 walking and standing policies**. The goal is to deploy them on the real robot (humanoid_controller, branch
-`arti-h1-olaf`) so that it **stands and walks without falling**. This project continues `arti_h1_olaf` (commit 2c756fe,
+`arti-h1`) so that it **stands and walks without falling**. This project continues `arti_h1_olaf` (commit 2c756fe,
 2026-11-24) and carries the PlaCo reference generator as `humanoid_sim.utils.motion_generator`. Everything below comes
 from the work of 2026-11-17 to 11-24.
 
@@ -71,7 +71,7 @@ from the work of 2026-11-17 to 11-24.
 |---|---|
 | Past runs (selected checkpoints, params, TensorBoard) | `logs/skrl/olaf_{walk,stand}/` in this repo (force-added: `logs/` is in .gitignore, so `git add -f`). All checkpoints of these runs are still in `/opt/isaac/projects/arti_h1_olaf/logs/skrl/` on the dev PC |
 | Repo-root `agent_*.pt` | the server's hand-off spot. Stage 6 came under `server/` and was moved to `olaf_stand/server_stage6/checkpoints/`. Copy each new one to `logs/skrl/olaf_stand/server_stageN/checkpoints/` and identify it by the observation preprocessor count (stage start count + N × 8192) |
-| Controller checkout | `/opt/isaac/projects/humanoid_controller_olaf` (branch `arti-h1-olaf`, remote SeonilChoi/humanoid_controller) |
+| Controller checkout | `/opt/isaac/projects/humanoid_controller_olaf` (branch `arti-h1`, remote SeonilChoi/humanoid_controller) |
 | Controller config / ONNX | `config/robot/ARTI-H1/robot_olaf.yaml`, `agent_olaf_*.onnx`, `olaf_walk_keys.yaml` |
 | Robot PC | Jetson Orin `~/humanoid_controller_olaf`. The C++ build works only there; the dev PC lacks yaml-cpp and onnxruntime |
 | Real logs | `data/real_logs/arti_h1_olaf_run_<YYYYMMDD_HHMMSS>.csv`: all 12 Olaf robot runs (11-20 x7, 11-21 x4, 11-23 x1), taken from the controller history (removed there by commit 6af2da5). Hard floor: 11-21 095329 / 095641 / 100031, 11-23 132540; 11-21 095050 is carpet. Joint angles are in the -45 / 90 / -45 deg zero since 12-15 (`data/real_logs/JOINT_ZERO.md`). Run the replay scripts from the repo root (their defaults are `data/real_logs/...`) |
