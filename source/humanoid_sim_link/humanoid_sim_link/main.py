@@ -4,7 +4,7 @@
     humanoid-sim-robot --backend isaac --device cpu            # Isaac Lab (headless by default), walk / stand policies
 
 The isaac backend reads the policies, low-pass and stand follow rate from the controller's robot config
-(--robot_config, default humanoid-controller/config/robot/ARTI-H1/robot_olaf.yaml next to this repo).
+(--robot_config, default humanoid-controller/config/arti_h1/robot_olaf.yaml next to this repo).
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ from .server import RobotLinkServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_ROBOT_CONFIG = os.path.normpath(
-    os.path.join(HERE, "..", "..", "..", "..", "humanoid-controller", "config", "robot", "ARTI-H1", "robot_olaf.yaml"))
+    os.path.join(HERE, "..", "..", "..", "..", "humanoid-controller", "config", "arti_h1", "robot_olaf.yaml"))
 
 
 def main() -> None:

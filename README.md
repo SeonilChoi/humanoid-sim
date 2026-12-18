@@ -153,10 +153,10 @@ Export after training:
 
 ```bash
 python scripts/export_onnx.py --checkpoint logs/skrl/olaf_walk/<run>/checkpoints/agent_N.pt \
-    --out <humanoid_controller>/config/robot/ARTI-H1/agent_olaf_walk.onnx \
-    --keys_out <humanoid_controller>/config/robot/ARTI-H1/olaf_walk_keys.yaml
+    --out <humanoid_controller>/config/arti_h1/agent_olaf_walk.onnx \
+    --keys_out <humanoid_controller>/config/arti_h1/olaf_walk_keys.yaml
 python scripts/export_onnx.py --checkpoint logs/skrl/olaf_stand/<run>/checkpoints/agent_N.pt \
-    --out <humanoid_controller>/config/robot/ARTI-H1/agent_olaf_stand.onnx
+    --out <humanoid_controller>/config/arti_h1/agent_olaf_stand.onnx
 ```
 
 The script checks that the ONNX output matches the torch policy.

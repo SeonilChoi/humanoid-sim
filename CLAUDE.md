@@ -72,7 +72,7 @@ from the work of 2026-11-17 to 11-24.
 | Past runs (selected checkpoints, params, TensorBoard) | `logs/skrl/olaf_{walk,stand}/` in this repo (force-added: `logs/` is in .gitignore, so `git add -f`). All checkpoints of these runs are still in `/opt/isaac/projects/arti_h1_olaf/logs/skrl/` on the dev PC |
 | Repo-root `agent_*.pt` | the server's hand-off spot. Stage 6 came under `server/` and was moved to `olaf_stand/server_stage6/checkpoints/`. Copy each new one to `logs/skrl/olaf_stand/server_stageN/checkpoints/` and identify it by the observation preprocessor count (stage start count + N × 8192) |
 | Controller checkout | `/opt/isaac/projects/humanoid_controller_olaf` (branch `arti-h1`, remote SeonilChoi/humanoid_controller) |
-| Controller config / ONNX | `config/robot/ARTI-H1/robot_olaf.yaml`, `agent_olaf_*.onnx`, `olaf_walk_keys.yaml` |
+| Controller config / ONNX | `config/arti_h1/robot_olaf.yaml`, `agent_olaf_*.onnx`, `olaf_walk_keys.yaml` |
 | Robot PC | Jetson Orin `~/humanoid_controller_olaf`. The C++ build works only there; the dev PC lacks yaml-cpp and onnxruntime |
 | Real logs | `data/real_logs/arti_h1_olaf_run_<YYYYMMDD_HHMMSS>.csv`: all 12 Olaf robot runs (11-20 x7, 11-21 x4, 11-23 x1), taken from the controller history (removed there by commit 6af2da5). Hard floor: 11-21 095329 / 095641 / 100031, 11-23 132540; 11-21 095050 is carpet. Joint angles are in the -45 / 90 / -45 deg zero since 12-15 (`data/real_logs/JOINT_ZERO.md`). Run the replay scripts from the repo root (their defaults are `data/real_logs/...`) |
 | Log columns | `t, phase, obs_0..79, q_des_*, action_*, pos_/vel_/tau_/temp_<joint>, imu_q*, imu_g*, imu_a*, olaf_walk, est_x..est_vz, g0..g2`. g0, g1, g2 = path vx, vy, yaw rate. obs_3..8 = rot6 of the estimated attitude relative to the path frame; heading relative to the path = atan2(obs_5, obs_3) |
@@ -237,7 +237,7 @@ python scripts/skrl/train.py --task HumanoidSim-Olaf-Stand-v0 physics=isaacsim_p
   (`olaf_switch_reset`, `olaf.action_scale`). This must mirror the env's `_reset_idx`. On 11-20 the robot fell because
   the walk policy's ±1 actions were fed to the stand policy.
 - **Deployment:**
-  1. Export with `python scripts/export_onnx.py --checkpoint <run>/checkpoints/agent_N.pt --out <ctrl>/config/robot/ARTI-H1/agent_olaf_<name>.onnx [--keys_out ...]`
+  1. Export with `python scripts/export_onnx.py --checkpoint <run>/checkpoints/agent_N.pt --out <ctrl>/config/arti_h1/agent_olaf_<name>.onnx [--keys_out ...]`
      and check that ONNX and torch agree to 1e-6.
   2. The run directory needs `params/env.yaml`. If the server sent only a checkpoint, copy the params of another stage
      whose export fields are identical.
