@@ -92,7 +92,8 @@ All checkpoints listed here except walk_14 were trained with a **free** b_g,z (t
 | walk_14 (stopped at 96k on 11-24 for walk_15) | `olaf_walk/2026-11-24_13-06-19_ppo_torch/checkpoints/agent_96000.pt` (local only; launcher `logs/train/walk_14.sh`) |
 | walk_15 (robot 11-26: walked 149 s, but shook and stomped more than walk_10) | `olaf_walk/2026-11-24_19-51-43_ppo_torch/checkpoints/agent_480000.pt` (= `agent_olaf_walk15_480000.onnx`; launcher `logs/train/walk_15.sh`) |
 | **walk_16 (walk candidate since 11-27, not yet on the robot)** | `olaf_walk/2026-11-27_08-50-54_ppo_torch/checkpoints/agent_240000.pt` (= `agent_olaf_walk16_240000.onnx`; launcher `logs/train/walk_16.sh`) |
-| **walk_17 (12-15 model, not yet on the robot)** | `olaf_walk/2026-12-15_08-47-04_ppo_torch/checkpoints/agent_480000.pt` (server; launcher `scripts/server_olaf_round.sh`) |
+| walk_17 (12-15 model) | `olaf_walk/2026-12-15_08-47-04_ppo_torch/checkpoints/agent_480000.pt` (server; launcher `scripts/server_olaf_round.sh`) |
+| **walk_18 (12-15 model, deployment candidate with stage 7, not yet on the robot)** | `olaf_walk/2026-12-17_04-23-33_ppo_torch/checkpoints/agent_120000.pt` (server; launcher `scripts/server_walk_finetune.sh`) |
 | **stand stage 7 (12-15 model, not yet on the robot)** | `olaf_stand/2026-12-16_03-31-39_ppo_torch/checkpoints/agent_480000.pt` (server, bank `olaf_switch_bank_walk17_mix.npz`) |
 | **stand_07 (smooth, deployed 11-24, fallback since 11-26)** | `olaf_stand/2026-11-20_13-25-38_ppo_torch/checkpoints/agent_{72000,96000}.pt` (72000 = `agent_olaf_stand_smooth_72000.onnx`) |
 | stand stage 3 | `olaf_stand/server_stage3/checkpoints/agent_480000.pt` (no tremor on the robot) |
@@ -191,6 +192,7 @@ python scripts/skrl/train.py --task HumanoidSim-Olaf-Stand-v0 physics=isaacsim_p
 | walk_15 on the robot (11-26) | — | 149 s walking, yaw 0.0 deg/s, but more torso shake than walk_10 (roll 1-2 Hz 0.48 vs 0.28-0.31 rad/s, yaw 2-8 Hz 0.42-0.51 vs 0.17-0.22) and harder touchdowns, left foot hardest (operator's eye; knee speed lost at touchdown L 2.0 / R 1.6 vs walk_10 1.7 / 0.9 rad/s, `scripts/eval/stomp_compare.py`). Sim replay: walk_15 lands left-biased (IMU peak L/R 1.26); the shake gap is mostly real-only (sim touchdown IMU peaks ~4 vs real 6-9 m/s^2) |
 | walk_16 | from walk_15 + `w_ang_vel_hf` 3 (high-passed torso roll / yaw rate error, tau 0.5 s) + `w_impact` x3 (7.5e-3), 240k | done 11-27. Replay of the 11-26 logs (`logs/eval/1127/`, 192 envs total): falls 63 vs walk_15 67 / walk_10 116; touchdown IMU peak 2.35 / 2.21 vs 4.00 / 3.18 (L/R 1.07 vs 1.26); knee stop 1.67 / 1.74 vs 2.17 / 2.02. Set as `model_file` (walk_15 / walk_10 fallbacks) |
 | walk_17 | 12-15 model (-45/90/-45 zero, pelvis +1 kg), from walk_16, walk_16 recipe + `reset_stand_pose_fraction` 0.4, server | done 12-16. New model, no push, 256 envs (`logs/eval/1217`, `1215`): falls 117 vs walk_16 196 (walk_16 on the old model 180); contact match 0.829, apex 1.67 cm, tilt 6.3 deg |
+| walk_18 | from walk_17, 120k, walk_17 recipe + stand -> walk starts from the stage 7 bank (`olaf_stand_walk_bank_s7.npz`, 20 % non-zero stand input), server | done 12-17. Walk starts from the bank (no push, 256 envs, 5 s): falls 53 vs walk_17 55; but walk_17 falls 45 from mid-stride starts and 12 from the bank without DR, so the early falls come from the final Play DR, not the switch. Full gait_check (no push, 750 steps): falls 110 vs 117, contact match 0.832, apex 1.70 cm, tilt 6.3 deg. walk_18 -> stage 7 switch: touchdown 8.2 %, immediate 7.5 % (walk_17: 8.3 / 9.1 %). Same level as walk_17; chosen as the candidate because it also trained on the stand policy's own start states |
 | stand_01-06 | base standing | robot (11-20): 9.6 Hz shaking |
 | stand_07 | smoothness (rate 10, acc 3) | robot standing fine (\|da\| 0.0013-0.0027) |
 | stage 2 | starts from the walk_09 switch bank | better switches but more jitter, not adopted |
@@ -266,12 +268,9 @@ python scripts/skrl/train.py --task HumanoidSim-Olaf-Stand-v0 physics=isaacsim_p
 
 ## 10. Open issues and next steps (in priority order)
 
-00. **walk_17 / stand stage 7 (12-15 model) done 12-16** (section 6). Next: walk_18 on the server
-   (`bash scripts/server_walk_finetune.sh`, tmux `olaf_walk_ft`): stand -> walk bank of stage 7
-   (`scripts/stand_walk_bank.py`, 20 % non-zero stand input; the walking env reads it through `switch_bank_file`),
-   120k-step fine-tune from walk_17, then walk starts from the bank (`STAND_BANK=... gait_check.py`; walk_17 local
-   12-17: 47/256 falls in 5 s, same as from the default stance) and the walk_18 -> stage 7 switch. Then export both and
-   test on the robot (the controller needs the -45/90/-45 joint zero and the new default pose first).
+00. **Deployment candidate: walk_18 + stand stage 7 (12-15 model)** (section 6). Before a robot test: move the
+   controller config (arti-h1 branch) to the -45/90/-45 joint zero, the new default pose and the new URDF, export both
+   with `scripts/export_onnx.py` and check ONNX = torch; first test on the hanger, then on a hard floor.
 0. **Robot test of walk_16** (`model_file` since 11-27): compare with walk_15 on the same route with `scripts/eval/stomp_compare.py` (knee stop per foot, roll 1-2 Hz, yaw 2-8 Hz). If the shake stays, model the real touchdown (floor stiffness / damping DR) so the sim reproduces it.
 1. **Compliance-off comparison:** walk_15 (done; robot 11-26: walks, but shakes / stomps, see walk_16) and stand stage 6 (done; better than stand_07 in sim stability and switching, now `stand_model_file`, robot test pending). Evaluate with
    section 4 against walk_10 / stand_07 rerun with the same code; the deciding test is the robot (stand tremor metrics,
