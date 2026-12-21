@@ -55,7 +55,7 @@ class RobotPolicyConfig:
 
 class IsaacBackend:
     def __init__(self, robot: RobotPolicyConfig, seed: int = 0, respawn_s: float = 3.0, pose_tol: float = 1e-3,
-                 device: Optional[str] = None):
+                 device: Optional[str] = None, visualizer: Optional[list] = None):
         import gymnasium as gym
         import onnxruntime as ort
         import torch
@@ -69,6 +69,17 @@ class IsaacBackend:
         cfg.seed = seed
         if device:  # one robot: CPU physics can beat the GPU pipeline's per-step overhead
             cfg.sim.device = device
+        names = [n for n in (visualizer or []) if n not in ("kit", "none")]  # kit is started by AppLauncher itself
+        if names:
+            from isaaclab.visualizers.visualizer_cfg import VisualizerCfg
+            from isaaclab_visualizers.newton import NewtonGLBackendCfg
+            from isaaclab_visualizers.rerun import RerunBackendCfg
+            from isaaclab_visualizers.viser import ViserBackendCfg
+
+            kinds = {"newton_gl": NewtonGLBackendCfg, "newton": NewtonGLBackendCfg, "rerun": RerunBackendCfg,
+                     "viser": ViserBackendCfg}
+            cfg.sim.visualizer_cfgs = [VisualizerCfg(backend=kinds[n]()) for n in names]
+            cfg.sim.default_visualizer_cfg = None
         self.env = gym.make("HumanoidSim-Olaf-Live-v0", cfg=cfg)
         self.u = self.env.unwrapped
         self.pi = {WALK: ort.InferenceSession(robot.walk_onnx), STAND: ort.InferenceSession(robot.stand_onnx)}

@@ -45,7 +45,9 @@ def main() -> None:
         robot = RobotPolicyConfig.from_robot_yaml(args.robot_config, args.walk_onnx, args.stand_onnx)
         print(f"sim robot policies: walk {os.path.basename(robot.walk_onnx)}, stand {os.path.basename(robot.stand_onnx)}",
               flush=True)
-        backend = IsaacBackend(robot, seed=args.seed, device=args.device)
+        viz = getattr(args, "visualizer", None)
+        backend = IsaacBackend(robot, seed=args.seed, device=args.device,
+                               visualizer=viz.split(",") if isinstance(viz, str) else viz)
     else:
         from .backend import KinematicBackend
 
