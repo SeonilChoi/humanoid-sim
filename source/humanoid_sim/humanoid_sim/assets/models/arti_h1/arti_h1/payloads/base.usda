@@ -22,7 +22,7 @@ def Xform "arti_h1" (
     kind = "component"
 )
 {
-    float3[] extentsHint = [(-0.17525446, -0.16707098, 0.00033852673), (0.1878121, 0.16707066, 0.50789565), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.17525446, -0.16707098, 0.00033852673), (0.1878121, 0.16707066, 0.50789565)]
+    float3[] extentsHint = [(-0.17448735, -0.16712782, 0.00033852673), (0.1878121, 0.16712642, 0.50789565), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.17448735, -0.16712782, 0.00033852673), (0.1878121, 0.16712642, 0.50789565)]
     custom rel isaac:physics:robotJoints
     custom rel isaac:physics:robotLinks
     custom token isaac:robotType = "Default"
@@ -303,38 +303,8 @@ def Xform "arti_h1" (
                                         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                                     }
                                 }
-
-                                def Xform "left_ankle_imu_link" (
-                                    prepend apiSchemas = ["IsaacLinkAPI"]
-                                )
-                                {
-                                    quatf xformOp:orient = (-1.6408487e-8, -1.6408485e-8, 0.70710677, 0.70710677)
-                                    float3 xformOp:scale = (1, 1, 1)
-                                    double3 xformOp:translate = (0, 0.062, 0)
-                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                                }
-                            }
-
-                            def Xform "left_shin_imu_link" (
-                                prepend apiSchemas = ["IsaacLinkAPI"]
-                            )
-                            {
-                                quatf xformOp:orient = (0.70710677, 0.70710677, 0, 0)
-                                float3 xformOp:scale = (1, 1, 1)
-                                double3 xformOp:translate = (0, -0.0166, -0.074)
-                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
                         }
-                    }
-
-                    def Xform "left_hip_imu_link" (
-                        prepend apiSchemas = ["IsaacLinkAPI"]
-                    )
-                    {
-                        quatf xformOp:orient = (-1.6408487e-8, -0.70710677, -1.6408485e-8, 0.70710677)
-                        float3 xformOp:scale = (1, 1, 1)
-                        double3 xformOp:translate = (-0.0503, 0, 0)
-                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                     }
                 }
             }
@@ -385,7 +355,7 @@ def Xform "arti_h1" (
 
                     def Xform "right_hip" (
                         instanceable = true
-                        prepend references = @./instances.usda@</Instances/right_hip>
+                        prepend references = @./instances.usda@</Instances/left_hip>
                     )
                     {
                         quatd xformOp:orient = (1, 0, 0, 0)
@@ -397,7 +367,7 @@ def Xform "arti_h1" (
                     def Xform "right_hip_1" (
                         displayName = "right_hip"
                         instanceable = true
-                        prepend references = @./instances.usda@</Instances/right_hip_1>
+                        prepend references = @./instances.usda@</Instances/left_hip_1>
                         uiHints = {
                             string displayName = "right_hip"
                         }
@@ -455,7 +425,7 @@ def Xform "arti_h1" (
 
                             def Xform "right_shin" (
                                 instanceable = true
-                                prepend references = @./instances.usda@</Instances/right_shin>
+                                prepend references = @./instances.usda@</Instances/left_shin>
                             )
                             {
                                 quatd xformOp:orient = (1, 0, 0, 0)
@@ -467,7 +437,7 @@ def Xform "arti_h1" (
                             def Xform "right_shin_1" (
                                 displayName = "right_shin"
                                 instanceable = true
-                                prepend references = @./instances.usda@</Instances/right_shin_1>
+                                prepend references = @./instances.usda@</Instances/left_shin_1>
                                 uiHints = {
                                     string displayName = "right_shin"
                                 }
@@ -490,7 +460,7 @@ def Xform "arti_h1" (
 
                                 def Xform "right_foot_rotation" (
                                     instanceable = true
-                                    prepend references = @./instances.usda@</Instances/right_foot_rotation>
+                                    prepend references = @./instances.usda@</Instances/left_foot_rotation>
                                 )
                                 {
                                     quatd xformOp:orient = (1, 0, 0, 0)
@@ -502,7 +472,7 @@ def Xform "arti_h1" (
                                 def Xform "right_foot_rotation_1" (
                                     displayName = "right_foot_rotation"
                                     instanceable = true
-                                    prepend references = @./instances.usda@</Instances/right_foot_rotation_1>
+                                    prepend references = @./instances.usda@</Instances/left_foot_rotation_1>
                                     uiHints = {
                                         string displayName = "right_foot_rotation"
                                     }
@@ -573,38 +543,8 @@ def Xform "arti_h1" (
                                         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                                     }
                                 }
-
-                                def Xform "right_ankle_imu_link" (
-                                    prepend apiSchemas = ["IsaacLinkAPI"]
-                                )
-                                {
-                                    quatf xformOp:orient = (-1.6408487e-8, -1.6408485e-8, 0.70710677, 0.70710677)
-                                    float3 xformOp:scale = (1, 1, 1)
-                                    double3 xformOp:translate = (0, 0.06201, 0)
-                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                                }
-                            }
-
-                            def Xform "right_shin_imu_link" (
-                                prepend apiSchemas = ["IsaacLinkAPI"]
-                            )
-                            {
-                                quatf xformOp:orient = (0.70710677, 0.70710677, 0, 0)
-                                float3 xformOp:scale = (1, 1, 1)
-                                double3 xformOp:translate = (0, -0.0166, -0.07399)
-                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
                         }
-                    }
-
-                    def Xform "right_hip_imu_link" (
-                        prepend apiSchemas = ["IsaacLinkAPI"]
-                    )
-                    {
-                        quatf xformOp:orient = (-1.6408487e-8, -0.70710677, -1.6408485e-8, 0.70710677)
-                        float3 xformOp:scale = (1, 1, 1)
-                        double3 xformOp:translate = (-0.0503, 0, 0)
-                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                     }
                 }
             }

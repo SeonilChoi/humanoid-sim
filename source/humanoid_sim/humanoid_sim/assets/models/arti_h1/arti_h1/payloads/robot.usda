@@ -68,12 +68,6 @@ over "arti_h1" (
         {
         }
 
-        over "left_hip_imu_frame" (
-            prepend apiSchemas = ["IsaacJointAPI"]
-        )
-        {
-        }
-
         over "left_knee" (
             prepend apiSchemas = ["IsaacJointAPI"]
         )
@@ -86,19 +80,7 @@ over "arti_h1" (
         {
         }
 
-        over "left_shin_imu_frame" (
-            prepend apiSchemas = ["IsaacJointAPI"]
-        )
-        {
-        }
-
         over "left_ankle_roll" (
-            prepend apiSchemas = ["IsaacJointAPI"]
-        )
-        {
-        }
-
-        over "left_ankle_imu_frame" (
             prepend apiSchemas = ["IsaacJointAPI"]
         )
         {
@@ -128,12 +110,6 @@ over "arti_h1" (
         {
         }
 
-        over "right_hip_imu_frame" (
-            prepend apiSchemas = ["IsaacJointAPI"]
-        )
-        {
-        }
-
         over "right_knee" (
             prepend apiSchemas = ["IsaacJointAPI"]
         )
@@ -146,19 +122,7 @@ over "arti_h1" (
         {
         }
 
-        over "right_shin_imu_frame" (
-            prepend apiSchemas = ["IsaacJointAPI"]
-        )
-        {
-        }
-
         over "right_ankle_roll" (
-            prepend apiSchemas = ["IsaacJointAPI"]
-        )
-        {
-        }
-
-        over "right_ankle_imu_frame" (
             prepend apiSchemas = ["IsaacJointAPI"]
         )
         {
@@ -243,26 +207,8 @@ over "arti_h1" (
                                     {
                                     }
                                 }
-
-                                over "left_ankle_imu_link" (
-                                    prepend apiSchemas = ["IsaacLinkAPI"]
-                                )
-                                {
-                                }
-                            }
-
-                            over "left_shin_imu_link" (
-                                prepend apiSchemas = ["IsaacLinkAPI"]
-                            )
-                            {
                             }
                         }
-                    }
-
-                    over "left_hip_imu_link" (
-                        prepend apiSchemas = ["IsaacLinkAPI"]
-                    )
-                    {
                     }
                 }
             }
@@ -303,26 +249,8 @@ over "arti_h1" (
                                     {
                                     }
                                 }
-
-                                over "right_ankle_imu_link" (
-                                    prepend apiSchemas = ["IsaacLinkAPI"]
-                                )
-                                {
-                                }
-                            }
-
-                            over "right_shin_imu_link" (
-                                prepend apiSchemas = ["IsaacLinkAPI"]
-                            )
-                            {
                             }
                         }
-                    }
-
-                    over "right_hip_imu_link" (
-                        prepend apiSchemas = ["IsaacLinkAPI"]
-                    )
-                    {
                     }
                 }
             }

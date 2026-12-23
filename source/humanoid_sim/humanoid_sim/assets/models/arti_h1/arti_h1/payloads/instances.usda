@@ -188,28 +188,6 @@ def Scope "Instances"
         }
     }
 
-    def Xform "right_hip" (
-        prepend references = @./geometries.usd@</Geometries/right_hip>
-    )
-    {
-        over "right_hip"
-        {
-        }
-    }
-
-    def Xform "right_hip_1" (
-        prepend references = @./geometries.usd@</Geometries/right_hip>
-    )
-    {
-        over "right_hip" (
-            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
-        )
-        {
-            token physics:approximation = "convexHull"
-            token purpose = "guide"
-        }
-    }
-
     def Xform "right_thigh" (
         prepend references = @./geometries.usd@</Geometries/right_thigh>
     )
@@ -224,50 +202,6 @@ def Scope "Instances"
     )
     {
         over "right_thigh" (
-            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
-        )
-        {
-            token physics:approximation = "convexHull"
-            token purpose = "guide"
-        }
-    }
-
-    def Xform "right_shin" (
-        prepend references = @./geometries.usd@</Geometries/right_shin>
-    )
-    {
-        over "right_shin"
-        {
-        }
-    }
-
-    def Xform "right_shin_1" (
-        prepend references = @./geometries.usd@</Geometries/right_shin>
-    )
-    {
-        over "right_shin" (
-            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
-        )
-        {
-            token physics:approximation = "convexHull"
-            token purpose = "guide"
-        }
-    }
-
-    def Xform "right_foot_rotation" (
-        prepend references = @./geometries.usd@</Geometries/right_foot_rotation>
-    )
-    {
-        over "right_foot_rotation"
-        {
-        }
-    }
-
-    def Xform "right_foot_rotation_1" (
-        prepend references = @./geometries.usd@</Geometries/right_foot_rotation>
-    )
-    {
-        over "right_foot_rotation" (
             apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
         )
         {
