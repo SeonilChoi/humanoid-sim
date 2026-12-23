@@ -27,9 +27,13 @@ A=source/humanoid_sim/humanoid_sim
 for f in "$WALK_FROM" "$STAND_FROM" $A/assets/reference/olaf_stand_walk_bank_s7.npz; do
   [ -f "$f" ] || { echo "missing $f (git pull?)"; exit 1; }
 done
-# never train on the old body or the old limits again
+# never train on the old body, limits or IMU position again
 grep -q 'mass value="6.57351"' $A/assets/models/arti_h1/arti_h1.urdf || { echo "not the final body (pelvis 6.57351 kg): git pull"; exit 1; }
 grep -q '"knee": (-0.5000, 1.5258)' $A/tasks/direct/base/arti_h1_env_cfg.py || { echo "old joint limit table: git pull"; exit 1; }
+# IMU chip centre (12-23 CAD check; 0.06559 was the board centre), cfg and URDF
+grep -q 'ARTI_H1_IMU_OFFSET_FROM_TRUNK = (0.04688,' $A/tasks/direct/base/arti_h1_env_cfg.py && \
+  grep -A1 'joint name="imu_frame"' $A/assets/models/arti_h1/arti_h1.urdf | grep -q 'xyz="0.04688 ' || \
+  { echo "old IMU position: git pull (the IMU fix must be on arti-h1 first)"; exit 1; }
 "$PY" -c "
 import importlib.util, os, sys
 s = importlib.util.find_spec('humanoid_sim')
