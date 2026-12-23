@@ -612,7 +612,7 @@ over "arti_h1"
             append rel physics:body0 = </arti_h1/Geometry/pelvis>
             custom rel physics:body1
             append rel physics:body1 = </arti_h1/Geometry/pelvis/imu_link>
-            point3f physics:localPos0 = (0.06559, 0, 0.3111)
+            point3f physics:localPos0 = (0.04688, 0, 0.3126)
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (1, 0, 0, 0)
             quatf physics:localRot1 = (1, 0, 0, 0)

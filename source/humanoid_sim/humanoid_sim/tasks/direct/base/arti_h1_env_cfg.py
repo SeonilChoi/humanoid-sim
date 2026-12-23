@@ -145,8 +145,9 @@ ARTI_H1_JOINT_VELOCITY_LIMIT = {
 # trunk_frame in arti_h1.urdf. The reference walk_com_height (0.2996) is this plus the 0.01 m pelvis origin height of
 # the KB stance.
 ARTI_H1_TRUNK_OFFSET_FROM_PELVIS = (0.0, 0.0, 0.2896)  # 12-15 URDF (11-12: 0.32367)
-# MTi-3 mount relative to the trunk: imu_frame in arti_h1.urdf (pelvis 0.06559, 0, 0.3111), 12-15.
-ARTI_H1_IMU_OFFSET_FROM_TRUNK = (0.06559, 0.0, 0.0215)
+# MTi-3 chip centre (not the board centre) relative to the trunk: imu_frame in arti_h1.urdf (pelvis 0.04688, 0, 0.3126),
+# CAD 12-23.
+ARTI_H1_IMU_OFFSET_FROM_TRUNK = (0.04688, 0.0, 0.0230)
 ARTI_H1_IMU_OFFSET_FROM_PELVIS = (
     ARTI_H1_TRUNK_OFFSET_FROM_PELVIS[0] + ARTI_H1_IMU_OFFSET_FROM_TRUNK[0],
     ARTI_H1_TRUNK_OFFSET_FROM_PELVIS[1] + ARTI_H1_IMU_OFFSET_FROM_TRUNK[1],

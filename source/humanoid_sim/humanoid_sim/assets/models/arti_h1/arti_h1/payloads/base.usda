@@ -555,7 +555,7 @@ def Xform "arti_h1" (
             {
                 quatf xformOp:orient = (1, 0, 0, 0)
                 float3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0.06559, 0, 0.3111)
+                double3 xformOp:translate = (0.04688, 0, 0.3126)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
             }
 
