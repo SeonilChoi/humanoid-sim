@@ -333,10 +333,12 @@ class ArtiH1AmpEnvCfg(DirectRLEnvCfg):
     # range is <= 15 deg, so keep its travel small.
     hip_roll_limit = 0.2618
     # run35: hard sim joint limits = the real motor.yaml min / max after homing (rad, both sides); False = URDF +-45 deg.
+    # -45/90/-45 joint zero (12-23): the -20/40/-20 values shifted by hip_pitch -25, knee +50, ankle_pitch +25 deg.
+    # The table was left at the old zero on 12-15, so walk_17-20 and stand stage 7 / 8 trained with the wrong limits.
     real_joint_limits = True
     real_joint_limit_table = {
-        "hip_yaw": (-0.7056, 0.7056), "hip_roll": (-0.2854, 0.4), "hip_pitch": (-0.3041, 0.9363),
-        "knee": (-1.3727, 0.6531), "ankle_pitch": (-0.9363, 0.3090), "ankle_roll": (-1.5216, 0.5),
+        "hip_yaw": (-0.7056, 0.7056), "hip_roll": (-0.2854, 0.4), "hip_pitch": (-0.7404, 0.5000),
+        "knee": (-0.5000, 1.5258), "ankle_pitch": (-0.5000, 0.7453), "ankle_roll": (-1.5216, 0.5),
     }
     # Measured joint model (humanoid_controller example_sysid + scripts/tuning/sysid_sim.py fit, see JOURNAL 10-23),
     # applied every physics step in ArtiH1AmpEnv._apply_actuator_model. Per joint type (hip_yaw, hip_roll, hip_pitch,
